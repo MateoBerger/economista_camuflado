@@ -1,45 +1,976 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
-  <title>PAES App</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Economista Camuflado — Práctica</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f0e0b;
+    --surface: #1a1815;
+    --surface2: #222019;
+    --border: #2e2c28;
+    --gold: #c9a84c;
+    --gold-dim: #8a6e2e;
+    --cream: #f0e8d5;
+    --cream-dim: #b8ad98;
+    --red: #c94c4c;
+    --green: #4cac7a;
+    --text: #ddd5c4;
+    --text-dim: #7a7468;
+    --accent: #c9a84c;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(15,14,11,0.95);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(12px);
+    display: flex; align-items: center; gap: 0;
+    padding: 0 32px;
+    height: 56px;
+  }
+  .nav-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    color: var(--gold);
+    letter-spacing: 0.04em;
+    margin-right: auto;
+  }
+  .nav-brand span { color: var(--cream-dim); font-style: italic; }
+  nav button {
+    background: none; border: none; cursor: pointer;
+    color: var(--text-dim); font-family: 'DM Sans', sans-serif;
+    font-size: 13px; padding: 0 18px; height: 56px;
+    transition: color 0.2s, border-bottom 0.2s;
+    border-bottom: 2px solid transparent;
+    letter-spacing: 0.02em;
+  }
+  nav button:hover { color: var(--cream); }
+  nav button.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+  /* SECTIONS */
+  .section { display: none; max-width: 960px; margin: 0 auto; padding: 48px 24px 80px; }
+  .section.active { display: block; }
+
+  /* HEADERS */
+  .page-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px; font-weight: 700;
+    color: var(--cream); margin-bottom: 6px;
+    line-height: 1.2;
+  }
+  .page-subtitle {
+    color: var(--text-dim); font-size: 13px;
+    margin-bottom: 40px; letter-spacing: 0.03em;
+  }
+  .section-label {
+    font-size: 10px; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 24px; display: flex; align-items: center; gap: 12px;
+  }
+  .section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px; color: var(--cream);
+    margin-bottom: 12px; margin-top: 32px;
+  }
+  h3 {
+    font-size: 13px; font-weight: 500;
+    color: var(--gold); letter-spacing: 0.04em;
+    text-transform: uppercase; margin-bottom: 8px; margin-top: 24px;
+  }
+
+  /* CARDS */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 24px 28px;
+    margin-bottom: 20px;
+  }
+  .card-sm { padding: 16px 20px; }
+
+  /* BADGE */
+  .badge {
+    display: inline-block;
+    background: rgba(201,168,76,0.12);
+    color: var(--gold);
+    border: 1px solid rgba(201,168,76,0.25);
+    font-size: 11px; font-weight: 500;
+    padding: 2px 10px; border-radius: 20px;
+    letter-spacing: 0.04em;
+    margin-right: 6px; margin-bottom: 6px;
+  }
+  .badge-red {
+    background: rgba(201,76,76,0.12);
+    color: #e07070;
+    border-color: rgba(201,76,76,0.25);
+  }
+  .badge-green {
+    background: rgba(76,172,122,0.12);
+    color: var(--green);
+    border-color: rgba(76,172,122,0.25);
+  }
+
+  /* SIMULATOR */
+  .question-nav {
+    display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 28px;
+  }
+  .q-btn {
+    background: var(--surface); border: 1px solid var(--border);
+    color: var(--text-dim); font-family: 'DM Sans', sans-serif;
+    font-size: 12px; padding: 6px 16px; border-radius: 4px;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .q-btn:hover { border-color: var(--gold-dim); color: var(--cream); }
+  .q-btn.active { background: var(--gold); color: var(--bg); border-color: var(--gold); font-weight: 500; }
+
+  .question-box {
+    background: linear-gradient(135deg, rgba(201,168,76,0.05) 0%, transparent 60%);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 8px; padding: 24px 28px; margin-bottom: 20px;
+  }
+  .question-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px; color: var(--cream);
+    line-height: 1.55; margin-bottom: 16px;
+  }
+
+  .keywords-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+
+  .vocab-list { margin-top: 12px; }
+  .vocab-item {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 8px 0; border-bottom: 1px solid var(--border);
+    font-size: 13px;
+  }
+  .vocab-item:last-child { border-bottom: none; }
+  .vocab-term { color: var(--gold); font-weight: 500; min-width: 180px; font-size: 12px; }
+
+  textarea {
+    width: 100%;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14.5px;
+    line-height: 1.75;
+    padding: 18px 20px;
+    resize: vertical;
+    min-height: 320px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  textarea:focus { border-color: var(--gold-dim); }
+  textarea::placeholder { color: var(--text-dim); }
+
+  /* WORD COUNT */
+  .wc-bar-wrap {
+    height: 6px; background: var(--surface2);
+    border-radius: 3px; margin: 12px 0 8px; overflow: hidden;
+  }
+  .wc-bar {
+    height: 100%; border-radius: 3px;
+    background: var(--gold);
+    transition: width 0.3s, background 0.3s;
+    max-width: 100%;
+  }
+  .wc-info {
+    display: flex; justify-content: space-between;
+    font-size: 12px; color: var(--text-dim);
+  }
+  .wc-count { font-family: 'DM Mono', monospace; font-size: 13px; }
+  .wc-count.ok { color: var(--green); }
+  .wc-count.warn { color: var(--gold); }
+  .wc-count.over { color: var(--red); }
+  .wc-range {
+    font-size: 11px; color: var(--text-dim);
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* BUTTONS */
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 22px; border-radius: 5px;
+    font-family: 'DM Sans', sans-serif; font-size: 13px;
+    font-weight: 500; cursor: pointer;
+    transition: all 0.2s; border: none;
+    letter-spacing: 0.02em;
+  }
+  .btn-primary {
+    background: var(--gold); color: var(--bg);
+  }
+  .btn-primary:hover { background: #d4b05e; }
+  .btn-secondary {
+    background: var(--surface); color: var(--cream);
+    border: 1px solid var(--border);
+  }
+  .btn-secondary:hover { border-color: var(--gold-dim); }
+  .btn-row { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+
+  /* FEEDBACK */
+  .feedback-box {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px; padding: 24px 28px;
+    margin-top: 20px;
+  }
+  .feedback-loading {
+    display: flex; align-items: center; gap: 12px;
+    color: var(--text-dim); font-size: 14px;
+  }
+  .spinner {
+    width: 16px; height: 16px;
+    border: 2px solid var(--border);
+    border-top-color: var(--gold);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    flex-shrink: 0;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .feedback-section { margin-bottom: 20px; }
+  .feedback-section:last-child { margin-bottom: 0; }
+  .feedback-header {
+    font-size: 11px; letter-spacing: 0.12em;
+    text-transform: uppercase; font-weight: 500;
+    margin-bottom: 8px; display: flex; align-items: center; gap: 8px;
+  }
+  .dot-green { width: 7px; height: 7px; border-radius: 50%; background: var(--green); flex-shrink: 0; }
+  .dot-gold { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
+  .dot-red { width: 7px; height: 7px; border-radius: 50%; background: var(--red); flex-shrink: 0; }
+  .feedback-text { font-size: 14px; color: var(--text); line-height: 1.65; }
+
+  /* SCORE */
+  .score-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px; }
+  .score-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 6px; padding: 14px 16px; text-align: center;
+  }
+  .score-num {
+    font-family: 'DM Mono', monospace; font-size: 22px;
+    font-weight: 500; color: var(--gold);
+    display: block; margin-bottom: 2px;
+  }
+  .score-label { font-size: 11px; color: var(--text-dim); letter-spacing: 0.04em; }
+
+  /* CITATIONS */
+  .cite-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-left: 3px solid var(--gold);
+    border-radius: 0 6px 6px 0;
+    padding: 16px 20px; margin-bottom: 12px;
+    cursor: pointer; transition: background 0.2s;
+    position: relative;
+  }
+  .cite-card:hover { background: var(--surface2); }
+  .cite-text {
+    font-family: 'Playfair Display', serif;
+    font-style: italic; font-size: 14px;
+    color: var(--cream); line-height: 1.6; margin-bottom: 8px;
+  }
+  .cite-apa { font-size: 11px; color: var(--gold); font-family: 'DM Mono', monospace; }
+  .cite-topic { font-size: 11px; color: var(--text-dim); margin-bottom: 6px; letter-spacing: 0.04em; }
+  .cite-copy {
+    position: absolute; top: 12px; right: 14px;
+    background: none; border: 1px solid var(--border);
+    color: var(--text-dim); font-size: 11px; padding: 3px 10px;
+    border-radius: 3px; cursor: pointer; transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .cite-copy:hover { border-color: var(--gold); color: var(--gold); }
+  .cite-copy.copied { color: var(--green); border-color: var(--green); }
+
+  .cite-filter { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+  .filter-btn {
+    background: var(--surface); border: 1px solid var(--border);
+    color: var(--text-dim); font-size: 12px; padding: 5px 14px;
+    border-radius: 20px; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; transition: all 0.2s;
+  }
+  .filter-btn:hover { border-color: var(--gold-dim); color: var(--cream); }
+  .filter-btn.active { background: rgba(201,168,76,0.15); border-color: var(--gold); color: var(--gold); }
+
+  /* GLOSSARY */
+  .glossary-search {
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 6px; color: var(--text);
+    font-family: 'DM Sans', sans-serif; font-size: 14px;
+    padding: 10px 16px; width: 100%; outline: none;
+    margin-bottom: 20px; transition: border-color 0.2s;
+  }
+  .glossary-search:focus { border-color: var(--gold-dim); }
+  .glossary-search::placeholder { color: var(--text-dim); }
+
+  .gloss-item {
+    border-bottom: 1px solid var(--border); padding: 18px 0;
+  }
+  .gloss-item:last-child { border-bottom: none; }
+  .gloss-term {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px; color: var(--gold); margin-bottom: 4px;
+  }
+  .gloss-def { font-size: 14px; color: var(--text); line-height: 1.65; margin-bottom: 6px; }
+  .gloss-example {
+    font-size: 12px; color: var(--text-dim);
+    border-left: 2px solid var(--gold-dim);
+    padding-left: 10px; margin-top: 6px; font-style: italic;
+  }
+
+  /* SUMMARY */
+  .tab-row { display: flex; gap: 0; border-bottom: 1px solid var(--border); margin-bottom: 28px; }
+  .tab-btn {
+    background: none; border: none; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; font-size: 13px;
+    color: var(--text-dim); padding: 10px 20px;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s; letter-spacing: 0.02em;
+  }
+  .tab-btn:hover { color: var(--cream); }
+  .tab-btn.active { color: var(--gold); border-bottom-color: var(--gold); }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  /* TABLE */
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 24px; }
+  th {
+    text-align: left; padding: 10px 14px;
+    background: var(--surface2); color: var(--gold);
+    font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+    border-bottom: 1px solid var(--border);
+  }
+  td {
+    padding: 10px 14px; border-bottom: 1px solid var(--border);
+    color: var(--text); vertical-align: top; line-height: 1.5;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: rgba(255,255,255,0.02); }
+
+  /* MIND MAP */
+  .mindmap {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 8px; padding: 28px; overflow-x: auto;
+  }
+  .mm-center {
+    background: var(--gold); color: var(--bg);
+    border-radius: 6px; padding: 10px 22px;
+    font-family: 'Playfair Display', serif;
+    font-size: 15px; font-weight: 700;
+    display: inline-block; margin-bottom: 28px;
+  }
+  .mm-branches { display: flex; flex-wrap: wrap; gap: 16px; }
+  .mm-branch {
+    background: var(--surface2); border: 1px solid var(--border);
+    border-top: 2px solid var(--gold-dim);
+    border-radius: 6px; padding: 14px 18px;
+    flex: 1; min-width: 200px;
+  }
+  .mm-branch-title {
+    font-weight: 500; color: var(--cream); font-size: 13px;
+    margin-bottom: 8px;
+  }
+  .mm-leaf {
+    font-size: 12px; color: var(--text-dim);
+    padding: 3px 0; display: flex; align-items: flex-start; gap: 6px;
+  }
+  .mm-leaf::before { content: '→'; color: var(--gold-dim); flex-shrink: 0; font-size: 11px; }
+
+  /* TOAST */
+  .toast {
+    position: fixed; bottom: 28px; right: 28px;
+    background: var(--surface); border: 1px solid var(--green);
+    color: var(--green); padding: 10px 20px; border-radius: 6px;
+    font-size: 13px; z-index: 999;
+    animation: fadeInOut 2s forwards;
+    display: none;
+  }
+  @keyframes fadeInOut {
+    0% { opacity: 0; transform: translateY(8px); }
+    15% { opacity: 1; transform: translateY(0); }
+    75% { opacity: 1; }
+    100% { opacity: 0; transform: translateY(-4px); }
+  }
+
+  /* FOOTER CREDIT */
+  .credit {
+    text-align: center; color: var(--text-dim);
+    font-size: 11px; padding: 24px; letter-spacing: 0.04em;
+    border-top: 1px solid var(--border); margin-top: 40px;
+  }
+
+  p { margin-bottom: 12px; }
+  strong { color: var(--cream); font-weight: 500; }
+
+  @media (max-width: 640px) {
+    nav { padding: 0 12px; gap: 0; }
+    nav button { padding: 0 10px; font-size: 12px; }
+    .section { padding: 32px 16px 60px; }
+    .score-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
 </head>
 <body>
 
-<h1>Mi app PAES</h1>
+<nav>
+  <div class="nav-brand">El Economista Camuflado <span>— Práctica</span></div>
+  <button class="active" onclick="showSection('simulador', this)">Simulador</button>
+  <button onclick="showSection('citas', this)">Citas</button>
+  <button onclick="showSection('glosario', this)">Glosario</button>
+  <button onclick="showSection('resumen', this)">Resumen</button>
+</nav>
 
-<button onclick="login()">Iniciar sesión con Google</button>
+<!-- ===================== SIMULADOR ===================== -->
+<div id="simulador" class="section active">
+  <div class="page-title">Simulador de Prueba</div>
+  <div class="page-subtitle">Creado por Mateo Berger · Capítulo 2 — Lo que los supermercados no quieren que sepas</div>
 
-<p id="user"></p>
+  <div class="section-label">Selecciona una pregunta</div>
+  <div class="question-nav" id="qNav"></div>
 
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-import { getAuth, GoogleAuthProvider, signInWithPopup } 
-from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+  <div id="questionDisplay"></div>
 
-const firebaseConfig = {
-  apiKey: "AIzaSyAKOTRS745bQrf3ahzKh5kmce_ZHoif9Ic",
-  authDomain: "paes-pro-ca205.firebaseapp.com",
-  projectId: "paes-pro-ca205",
-  storageBucket: "paes-pro-ca205.firebasestorage.app",
-  messagingSenderId: "563171426468",
-  appId: "1:563171426468:web:40c5e2849a3974d9946631"
-};
+  <div class="section-label">Tu respuesta</div>
+  <textarea id="essayBox" placeholder="Escribe tu ensayo aquí. Recuerda incluir: introducción, desarrollo y conclusión. Usa citas en formato APA: (Harford, 2008, p. XX)."></textarea>
 
-const app = initializeApp(firebaseConfig);
+  <div class="wc-bar-wrap"><div class="wc-bar" id="wcBar"></div></div>
+  <div class="wc-info">
+    <div>
+      <span class="wc-count" id="wcNum">0 palabras</span>
+      <span id="wcStatus" style="margin-left:10px;font-size:12px;"></span>
+    </div>
+    <div class="wc-range">Mín: ~250 · Máx: ~375 palabras (1 – 1.5 planas carta)</div>
+  </div>
 
-const auth = getAuth();
-const provider = new GoogleAuthProvider();
+  <div class="btn-row">
+    <button class="btn btn-primary" onclick="requestFeedback()">✦ Corregir con IA</button>
+    <button class="btn btn-secondary" onclick="clearEssay()">Limpiar</button>
+    <button class="btn btn-secondary" onclick="copyEssay()">Copiar texto</button>
+  </div>
 
-window.login = function(){
-  signInWithPopup(auth, provider)
-    .then((result) => {
-      document.getElementById("user").innerText = result.user.email;
-    })
-    .catch((error) => {
-      alert("Error: " + error.message);
+  <div id="feedbackArea"></div>
+
+  <div class="credit">Harford, T. (2008). <em>El economista camuflado</em>. Temas de Hoy.</div>
+</div>
+
+<!-- ===================== CITAS ===================== -->
+<div id="citas" class="section">
+  <div class="page-title">Banco de Citas</div>
+  <div class="page-subtitle">Citas listas para usar · Formato APA · Capítulo 2</div>
+
+  <div class="section-label">Filtrar por tema</div>
+  <div class="cite-filter" id="citeFilter"></div>
+
+  <div id="citeList"></div>
+</div>
+
+<!-- ===================== GLOSARIO ===================== -->
+<div id="glosario" class="section">
+  <div class="page-title">Glosario</div>
+  <div class="page-subtitle">Conceptos económicos clave del Capítulo 2</div>
+
+  <input class="glossary-search" id="glossSearch" placeholder="Buscar concepto…" oninput="filterGloss()">
+
+  <div id="glossList"></div>
+</div>
+
+<!-- ===================== RESUMEN ===================== -->
+<div id="resumen" class="section">
+  <div class="page-title">Resumen por Temas</div>
+  <div class="page-subtitle">Material de estudio organizado — Capítulo 2</div>
+
+  <div class="tab-row">
+    <button class="tab-btn active" onclick="showTab('subtemas', this)">Subtemas</button>
+    <button class="tab-btn" onclick="showTab('tabla', this)">Tabla comparativa</button>
+    <button class="tab-btn" onclick="showTab('mapaM', this)">Mapa mental</button>
+  </div>
+
+  <div id="subtemas" class="tab-content active" id="subtemas"></div>
+  <div id="tabla" class="tab-content"></div>
+  <div id="mapaM" class="tab-content"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ======================================================
+// DATA
+// ======================================================
+
+const QUESTIONS = [
+  {
+    id: 1,
+    text: "Explica el concepto de fijación de precios en función del cliente (discriminación de precios) tal como lo presenta Harford en el Capítulo 2. ¿Cuáles son las tres estrategias principales y cómo se aplican en el libro?",
+    keywords: ["Discriminación de precios","Fijación por cliente","Poder de escasez","Autoincriminación","Objetivo individual","Objetivo grupal"],
+    vocab: [
+      { term: "Discriminación de precios", def: "Cobrar precios distintos a distintos clientes por el mismo producto según su disposición a pagar." },
+      { term: "Poder de la escasez", def: "Capacidad de imponer precios derivada de controlar un recurso escaso y deseado." },
+      { term: "Autoincriminación", def: "Estrategia donde la empresa diseña variantes de producto para que los clientes revelen cuánto están dispuestos a pagar." },
+      { term: "Objetivo individual", def: "Evaluación caso a caso de cuánto pagará cada cliente (ej: vendedor de coches usados, Amazon con cookies)." },
+      { term: "Objetivo grupal", def: "Precios distintos para grupos identificables: estudiantes, ancianos, residentes (ej: Disney World Florida)." },
+      { term: "Sensibilidad al precio", def: "Qué tanto cambia la demanda de un cliente cuando varía el precio (también: elasticidad al precio)." },
+    ]
+  },
+  {
+    id: 2,
+    text: "¿Cuándo es eficiente y cuándo es ineficiente la fijación de precios en función del cliente? Analiza los casos de TrainCorp y PillCorp presentados por Harford.",
+    keywords: ["Eficiencia económica","Win-win","TrainCorp","PillCorp","Mercados nuevos","Redistribución"],
+    vocab: [
+      { term: "Eficiencia", def: "Situación donde no se puede mejorar a alguien sin empeorar a otro. La discriminación de precios puede acercarnos o alejarnos de esto." },
+      { term: "Win-win", def: "Situación donde todos los involucrados mejoran su posición. Caso PillCorp: empresa, pacientes ricos y pacientes pobres ganan." },
+      { term: "Precio uniforme", def: "Un único precio para todos los clientes. A veces más eficiente (TrainCorp), a veces menos (PillCorp)." },
+      { term: "Fisura", def: "Falla estructural en la discriminación de precios: ricos que compran barato, o reventa entre mercados." },
+      { term: "Ineficiencia (TrainCorp)", def: "Le quita el asiento al que más lo valora (trabajador) y se lo da al que menos lo valora (estudiante)." },
+      { term: "Apertura de mercado", def: "Cuando la discriminación crea ventas nuevas sin afectar las existentes (caso PillCorp: taxista de Camerún)." },
+    ]
+  },
+  {
+    id: 3,
+    text: "Explica la estrategia de autoincriminación con los ejemplos del Café de Comercio Justo (Costa Coffee) y Starbucks. ¿Por qué Harford la considera la más inteligente de las tres?",
+    keywords: ["Autoincriminación","Café de Comercio Justo","Costa Coffee","Starbucks","Señalización","Sensibilidad al precio"],
+    vocab: [
+      { term: "Autoincriminación", def: "El cliente elige el producto más caro, revelando inconscientemente que no le importa el precio." },
+      { term: "Comercio Justo", def: "Certificación que garantiza buen precio al productor. Costa lo usó para identificar clientes dispuestos a pagar más." },
+      { term: "Sobrecoste real", def: "El coste adicional de producir café de Comercio Justo era menos de un penique por taza, no 10 peniques." },
+      { term: "Señalización de preferencias", def: "Al elegir una opción premium, el cliente envía información sobre su indiferencia al precio." },
+      { term: "Margen", def: "Diferencia entre precio de venta y coste de producción. Costa maximizaba su margen con este mecanismo." },
+      { term: "Producto diferenciado", def: "Variantes ligeramente distintas del mismo producto usadas para separar tipos de clientes." },
+    ]
+  },
+  {
+    id: 4,
+    text: "Analiza las estrategias de precios de los supermercados según Harford. Usa los ejemplos de Marks & Spencer, Sainsbury y Wholefoods/Safeway para ilustrar tu respuesta.",
+    keywords: ["Supermercados","Poder de escasez","Precio por ubicación","Rebajas estratégicas","Comprar barato","Selección de productos"],
+    vocab: [
+      { term: "Fijación por ubicación", def: "Precios más altos en locales con mayor poder de escasez (ej: estaciones de tren)." },
+      { term: "Selección visible", def: "Colocar productos caros a la vista en tiendas de clientes insensibles al precio (Sainsbury West End)." },
+      { term: "Rebajas estratégicas", def: "Descuentos drásticos y alternados para separar cazadores de ofertas de compradores leales." },
+      { term: "Cesta de la compra", def: "Conjunto de productos que compra un cliente. Wholefoods y Safeway tienen precios similares en productos idénticos." },
+      { term: "Comprar barato vs. buscar tienda barata", def: "La clave no es la tienda sino el producto elegido. Consejo central de Harford sobre supermercados." },
+      { term: "Precio aleatorio", def: "Variación imprevisible de precios que dificulta la comparación y beneficia al supermercado." },
+    ]
+  },
+  {
+    id: 5,
+    text: "Explica el concepto de 'fisuras' en las estrategias de discriminación de precios y cómo las empresas intentan resolverlas. Usa los ejemplos de la impresora IBM, los trenes franceses y los DVD.",
+    keywords: ["Fisuras","Sabotaje deliberado","Producto degradado","Reventa","No perecederos","Codificación regional"],
+    vocab: [
+      { term: "Primera fisura", def: "Los clientes ricos pueden comprar el producto barato si no es suficientemente inferior." },
+      { term: "Segunda fisura", def: "Los productos baratos pueden revenderse al precio alto, destruyendo la discriminación." },
+      { term: "Sabotaje deliberado", def: "Degradar intencionalmente el producto barato: chip más lento (IBM), asientos sin mesa, envases feos." },
+      { term: "Inherente", def: "Fisura que forma parte esencial del producto: los DVD y medicamentos son caros, portátiles y no perecederos." },
+      { term: "Codificación regional", def: "Sistema para que un DVD comprado en EE.UU. no funcione en Europa. Intento de evitar la reventa entre mercados." },
+      { term: "Perecedero", def: "Producto que se deteriora (café, sándwich). No puede revenderse, por eso la discriminación funciona bien." },
+    ]
+  },
+];
+
+const CITES = [
+  { topic: "Escasez y poder", text: "La escasez te otorga poder, pero no se trata de un poder ilimitado.", apa: "(Harford, 2008, p. 33)", filter: "escasez" },
+  { topic: "Café de Comercio Justo — sobrecoste real", text: "El café provenía de una marca líder llamada Cafédirect... la prima pagada al productor tan sólo debería traducirse en un incremento del coste de menos de un penique por taza.", apa: "(Harford, 2008, p. 35)", filter: "autoincriminacion" },
+  { topic: "Costa Coffee — mensaje del cliente", text: "Al pedir un capuchino de Comercio Justo, enviabas dos mensajes a Costa. En el primero de ellos, Costa estaba muy poco interesado: 'Creo que el café de Comercio Justo debe ser apoyado'. Sin embargo, se deshacía por escuchar el otro: 'Realmente no me importa pagar un poco más'.", apa: "(Harford, 2008, p. 37)", filter: "autoincriminacion" },
+  { topic: "Starbucks — autoincriminación por productos", text: "Al cobrar precios totalmente distintos por productos que tienen, en general, el mismo coste, Starbucks puede descubrir quiénes son los clientes menos sensibles a los precios.", apa: "(Harford, 2008, p. 38)", filter: "autoincriminacion" },
+  { topic: "Consejo Wholefoods", text: "Si quieres una buena oferta, no busques un negocio barato; trata de comprar barato. Los productos similares, muy a menudo, tienen precios similares.", apa: "(Harford, 2008, p. 46)", filter: "supermercados" },
+  { topic: "Trenes franceses — sabotaje deliberado", text: "La razón por la que algunas empresas ferroviarias tienen vagones de tercera clase sin techo y con bancos de madera no es que tendrían que gastar unos pocos miles de francos... Lo que las empresas intentan es impedir que los pasajeros que pueden pagar la tarifa de segunda clase viajen en tercera. Maltratan al pobre, no porque quieran lastimarlo, sino porque quieren amedrentar al rico.", apa: "(Harford, 2008, p. 52)", filter: "fisuras" },
+  { topic: "Discriminación eficiente vs. ineficiente", text: "Cuando la fijación de precios en función del cliente permite la apertura de un nuevo mercado, sin afectar al mercado ya existente, al igual que sucede en el caso de PillCorp, sin duda será más eficiente que la fijación de un precio uniforme.", apa: "(Harford, 2008, p. 59)", filter: "eficiencia" },
+  { topic: "Disney World — sensibilidad al precio", text: "Los turistas que visitan Florida son menos sensibles a los precios que los vecinos de esa ciudad, lo cual significa que si Disney World aumenta sus precios, es más probable que los vecinos eviten pasar un día en el parque.", apa: "(Harford, 2008, p. 40)", filter: "sensibilidad" },
+  { topic: "Amazon — objetivo individual", text: "Amazon tenía la costumbre de establecer sus precios basándose en los registros individuales de cada comprador. De este modo, realmente podía ofrecer algo similar a vales de dinero: al utilizar las tendencias mostradas en las compras realizadas anteriormente, ofrecía precios diferentes a dos lectores que querían comprar el mismo libro.", apa: "(Harford, 2008, p. 39)", filter: "estrategias" },
+  { topic: "IBM — sabotaje deliberado", text: "La impresora láser de baja calidad LaserWriter E de IBM resultó tener los mismos componentes que la impresora de alta calidad LaserWriter de esa misma empresa, y la única diferencia era que en la versión más barata había un chip adicional que la hacía más lenta.", apa: "(Harford, 2008, p. 53)", filter: "fisuras" },
+  { topic: "Starbucks — no estafa a todos", text: "¿Esto significa que Starbucks les cobra de más a todos sus clientes? No. Si fuera así, un capuchino o chocolate caliente regular te costaría 3,30 dólares y podrías tener todos los ingredientes adicionales que quisieras por 10 centavos de dólar.", apa: "(Harford, 2008, p. 38)", filter: "autoincriminacion" },
+  { topic: "Costa Coffee y el poder de la escasez", text: "Al ser el único proveedor de café próximo al London Eye, la cafetería Costa Coffee ejerce un absoluto poder de la escasez sobre sus clientes. No es algo innato en ella, sino que es reflejo de la gloria que le concede su espectacular ubicación.", apa: "(Harford, 2008, p. 33)", filter: "escasez" },
+];
+
+const GLOSSARY = [
+  { term: "Poder de la Escasez", def: "Capacidad de imponer precios o condiciones derivada de controlar un recurso del que hay poca oferta y mucha demanda. No proviene de ser propietario, sino de la escasez relativa respecto a las alternativas disponibles.", example: "Costa Coffee junto al London Eye es la única cafetería del área: ejerce poder de escasez. Pero ese poder tiene límite, como demostró el fracaso de la Cúpula del Milenio." },
+  { term: "Fijación de Precios en Función del Cliente", def: "Estrategia para cobrarle a cada cliente el máximo que está dispuesto a pagar, en lugar de un precio único. Requiere poder de escasez y algún mecanismo para identificar a los distintos tipos de clientes.", example: "Starbucks cobra $2.20 por chocolate caliente y $3.40 por un capuchino grande, aunque el coste de producción es casi idéntico. El cliente que elige lo más caro revela que no presta atención al precio." },
+  { term: "Discriminación de Precios de Primer Grado (Objetivo Individual)", def: "Evaluar a cada cliente individualmente y cobrarle según lo máximo que pagaría. Difícil de implementar porque requiere mucha información y genera rechazo cuando se descubre.", example: "Amazon usó cookies de rastreo para ofrecer precios distintos del mismo libro a diferentes usuarios. Al descubrirse, los clientes protestaron y la empresa prometió no repetirlo." },
+  { term: "Discriminación de Precios de Segundo Grado (Objetivo Grupal)", def: "Ofrecer precios distintos a grupos identificables: estudiantes, ancianos, residentes locales, viajeros frecuentes. Socialmente aceptada porque parece justa, aunque la lógica es puramente económica.", example: "Disney World descuenta más del 50% a residentes de Florida porque los turistas (insensibles al precio) van una vez de todas formas, mientras que los vecinos solo irán frecuentemente si el precio es bajo." },
+  { term: "Autoincriminación (Discriminación de Tercer Grado)", def: "La empresa diseña variantes ligeramente distintas del mismo producto para que los propios clientes revelen su disposición a pagar. Es la estrategia más inteligente porque el cliente se delata sin saberlo.", example: "Costa Coffee ofrecía café de Comercio Justo a 10 peniques más. El cliente que lo pedía enviaba el mensaje 'no me importa pagar más', permitiendo a Costa cobrarle un margen superior." },
+  { term: "Sensibilidad al Precio (Elasticidad)", def: "Cuánto cambia la conducta de compra de un cliente cuando varía el precio. Un cliente insensible al precio compra igual aunque suba. Uno sensible deja de comprar ante pequeñas subidas. No depende del nivel de ingresos, sino de las alternativas disponibles.", example: "Los ejecutivos de Shell que trabajan cerca de la estación Waterloo reciben descuento en AMT Coffee no porque sean pobres, sino porque pueden caminar a varias cafeterías: son sensibles al precio aunque sean ricos." },
+  { term: "Fisura (en Discriminación de Precios)", def: "Vulnerabilidad que puede destruir una estrategia de discriminación de precios. Primera fisura: clientes ricos que compran el producto barato. Segunda fisura: reventa del producto barato al precio alto.", example: "La industria del DVD usó codificación regional para evitar que DVDs baratos de EE.UU. se revendieran en Europa. Los consumidores y fabricantes de reproductores encontraron la forma de saltarse esta restricción." },
+  { term: "Sabotaje Deliberado", def: "Degradar intencionalmente el producto más barato para evitar que los clientes que podrían pagar más lo elijan. Parece un derroche absurdo, pero tiene lógica económica.", example: "IBM fabricaba una sola impresora avanzada y le añadía un chip que la hacía más lenta para venderla como modelo económico. Era más barato producir en masa una sola impresora y degradar algunas, que fabricar dos modelos distintos." },
+  { term: "Eficiencia Económica", def: "Situación donde es imposible mejorar a alguien sin empeorar a otro. La discriminación de precios puede ser más eficiente que el precio uniforme (PillCorp) o menos eficiente (TrainCorp).", example: "PillCorp vendiendo medicamentos a $1000 en países ricos y $30 en países pobres: todos ganan (empresa, pacientes ricos, taxista de Camerún). TrainCorp vendiendo billetes a $50 y $100: el trabajador que pagaría $95 viaja en coche mientras un estudiante ocupa su asiento." },
+  { term: "Situación Win-Win", def: "Resultado donde todos los participantes mejoran su posición. Es lo que los economistas llaman una 'mejora en la eficiencia': se puede beneficiar a alguien sin perjudicar a nadie.", example: "PillCorp con precios diferenciados: el taxista de Camerún obtiene el medicamento por $30 (habría pagado hasta $50), PillCorp gana $20 en una venta nueva, y los pacientes ricos no se ven afectados." },
+  { term: "Perecedero", def: "Producto que se deteriora rápidamente. Los productos perecederos (café, sándwich) son ideales para la discriminación de precios porque no pueden revenderse, eliminando la segunda fisura.", example: "Un café o un sándwich no puede comprarse barato y revenderse caro: se deteriora. Por eso la discriminación de precios funciona bien en cafeterías y restaurantes." },
+];
+
+// ======================================================
+// RENDER
+// ======================================================
+
+let currentQ = 0;
+let activeCiteFilter = 'todos';
+
+function renderSimulator() {
+  const nav = document.getElementById('qNav');
+  QUESTIONS.forEach((q, i) => {
+    const b = document.createElement('button');
+    b.className = 'q-btn' + (i === 0 ? ' active' : '');
+    b.textContent = `Pregunta ${i + 1}`;
+    b.onclick = () => selectQ(i, b);
+    nav.appendChild(b);
+  });
+  renderQuestion(0);
+}
+
+function selectQ(i, btn) {
+  document.querySelectorAll('.q-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  currentQ = i;
+  renderQuestion(i);
+  document.getElementById('essayBox').value = '';
+  updateWC();
+  document.getElementById('feedbackArea').innerHTML = '';
+}
+
+function renderQuestion(i) {
+  const q = QUESTIONS[i];
+  const d = document.getElementById('questionDisplay');
+  d.innerHTML = `
+    <div class="question-box">
+      <div class="question-text">${q.text}</div>
+      <h3>Palabras clave</h3>
+      <div class="keywords-grid">${q.keywords.map(k => `<span class="badge">${k}</span>`).join('')}</div>
+      <h3 style="margin-top:16px">Vocabulario recomendado</h3>
+      <div class="vocab-list">${q.vocab.map(v => `
+        <div class="vocab-item">
+          <span class="vocab-term">${v.term}</span>
+          <span>${v.def}</span>
+        </div>`).join('')}
+      </div>
+    </div>`;
+}
+
+// Word Count
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('essayBox').addEventListener('input', updateWC);
+  renderSimulator();
+  renderCites();
+  renderGlossary();
+  renderSummary();
+});
+
+function updateWC() {
+  const text = document.getElementById('essayBox').value.trim();
+  const words = text ? text.split(/\s+/).length : 0;
+  const MIN = 250, MAX = 375;
+  const pct = Math.min((words / MAX) * 100, 100);
+
+  const bar = document.getElementById('wcBar');
+  bar.style.width = pct + '%';
+  bar.style.background = words < MIN ? 'var(--gold-dim)' : words <= MAX ? 'var(--green)' : 'var(--red)';
+
+  const num = document.getElementById('wcNum');
+  num.textContent = words + ' palabras';
+  num.className = 'wc-count ' + (words < MIN ? 'warn' : words <= MAX ? 'ok' : 'over');
+
+  const st = document.getElementById('wcStatus');
+  if (words === 0) st.textContent = '';
+  else if (words < MIN) st.textContent = `↑ Faltan ${MIN - words} palabras para el mínimo`;
+  else if (words <= MAX) st.textContent = '✓ En el rango correcto';
+  else st.textContent = `↓ ${words - MAX} palabras sobre el máximo`;
+  st.style.color = words < MIN ? 'var(--gold)' : words <= MAX ? 'var(--green)' : 'var(--red)';
+}
+
+function clearEssay() {
+  document.getElementById('essayBox').value = '';
+  document.getElementById('feedbackArea').innerHTML = '';
+  updateWC();
+}
+
+function copyEssay() {
+  const txt = document.getElementById('essayBox').value;
+  if (!txt) return;
+  navigator.clipboard.writeText(txt).then(() => showToast('Texto copiado al portapapeles'));
+}
+
+// ======================================================
+// AI FEEDBACK
+// ======================================================
+
+async function requestFeedback() {
+  const essay = document.getElementById('essayBox').value.trim();
+  if (essay.length < 30) {
+    showToast('Escribe algo antes de pedir corrección');
+    return;
+  }
+
+  const q = QUESTIONS[currentQ].text;
+  const area = document.getElementById('feedbackArea');
+
+  area.innerHTML = `<div class="feedback-box"><div class="feedback-loading"><div class="spinner"></div> Analizando tu ensayo con IA…</div></div>`;
+
+  const systemPrompt = `Eres un profesor universitario experto en economía y en el libro "El Economista Camuflado" de Tim Harford. Tu tarea es corregir ensayos de estudiantes que se preparan para una prueba sobre el Capítulo 2 del libro.
+
+Evalúa el ensayo en estas 4 dimensiones y responde SOLO en JSON válido sin markdown:
+{
+  "puntaje_contenido": número del 1 al 10,
+  "puntaje_conceptos": número del 1 al 10,
+  "puntaje_claridad": número del 1 al 10,
+  "puntaje_citas": número del 1 al 10,
+  "bueno": "párrafo en español con lo que hizo bien el estudiante (2-4 oraciones)",
+  "mejorar": "párrafo en español con sugerencias concretas de mejora (2-4 oraciones)",
+  "malo": "string vacío si no hay errores graves, o descripción breve de errores conceptuales si los hay",
+  "sugerencias": "2-3 sugerencias específicas para mejorar, en español, separadas por • "
+}
+
+Sé constructivo, específico y amable. Usa el contexto del libro (Costa Coffee, Starbucks, Disney World, PillCorp, TrainCorp, IBM, supermercados, etc.) para dar retroalimentación contextualizada.`;
+
+  const userMsg = `Pregunta de la prueba: "${q}"\n\nEnsayo del estudiante:\n${essay}`;
+
+  try {
+    const res = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "claude-sonnet-4-20250514",
+        max_tokens: 1000,
+        system: systemPrompt,
+        messages: [{ role: "user", content: userMsg }]
+      })
     });
+
+    const data = await res.json();
+    const raw = data.content.map(i => i.text || '').join('');
+    const clean = raw.replace(/```json|```/g, '').trim();
+    const fb = JSON.parse(clean);
+
+    const avg = ((fb.puntaje_contenido + fb.puntaje_conceptos + fb.puntaje_claridad + fb.puntaje_citas) / 4).toFixed(1);
+
+    area.innerHTML = `
+      <div class="feedback-box">
+        <h3 style="margin-top:0;margin-bottom:16px">Resultado de la corrección</h3>
+        <div class="score-grid">
+          <div class="score-card"><span class="score-num">${fb.puntaje_contenido}/10</span><div class="score-label">Contenido</div></div>
+          <div class="score-card"><span class="score-num">${fb.puntaje_conceptos}/10</span><div class="score-label">Conceptos</div></div>
+          <div class="score-card"><span class="score-num">${fb.puntaje_claridad}/10</span><div class="score-label">Claridad</div></div>
+          <div class="score-card"><span class="score-num">${fb.puntaje_citas}/10</span><div class="score-label">Citas APA</div></div>
+        </div>
+        <div style="text-align:center;margin-bottom:20px;color:var(--cream-dim);font-size:13px">Promedio: <span style="color:var(--gold);font-family:'DM Mono';font-size:16px;font-weight:500">${avg}/10</span></div>
+
+        <div class="feedback-section">
+          <div class="feedback-header"><span class="dot-green"></span> Lo que hiciste bien</div>
+          <div class="feedback-text">${fb.bueno}</div>
+        </div>
+        <div class="feedback-section">
+          <div class="feedback-header"><span class="dot-gold"></span> Qué mejorar</div>
+          <div class="feedback-text">${fb.mejorar}</div>
+        </div>
+        ${fb.malo ? `<div class="feedback-section">
+          <div class="feedback-header"><span class="dot-red"></span> Errores a corregir</div>
+          <div class="feedback-text">${fb.malo}</div>
+        </div>` : ''}
+        <div class="feedback-section">
+          <div class="feedback-header"><span class="dot-gold"></span> Sugerencias</div>
+          <div class="feedback-text">${fb.sugerencias.split('•').filter(s=>s.trim()).map(s=>`<div style="margin-bottom:6px">• ${s.trim()}</div>`).join('')}</div>
+        </div>
+      </div>`;
+  } catch (e) {
+    area.innerHTML = `<div class="feedback-box"><p style="color:var(--red)">Error al conectar con la IA. Revisa tu conexión e inténtalo de nuevo.</p></div>`;
+  }
+}
+
+// ======================================================
+// CITAS
+// ======================================================
+
+function renderCites() {
+  const filters = ['todos', ...new Set(CITES.map(c => c.filter))];
+  const fDiv = document.getElementById('citeFilter');
+  filters.forEach(f => {
+    const b = document.createElement('button');
+    b.className = 'filter-btn' + (f === 'todos' ? ' active' : '');
+    b.textContent = f.charAt(0).toUpperCase() + f.slice(1);
+    b.onclick = () => {
+      document.querySelectorAll('.filter-btn').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      activeCiteFilter = f;
+      renderCiteList();
+    };
+    fDiv.appendChild(b);
+  });
+  renderCiteList();
+}
+
+function renderCiteList() {
+  const list = document.getElementById('citeList');
+  const filtered = activeCiteFilter === 'todos' ? CITES : CITES.filter(c => c.filter === activeCiteFilter);
+  list.innerHTML = filtered.map((c, i) => `
+    <div class="cite-card">
+      <div class="cite-topic">${c.topic.toUpperCase()}</div>
+      <div class="cite-text">"${c.text}"</div>
+      <div class="cite-apa">${c.apa}</div>
+      <button class="cite-copy" id="cb${i}" onclick="copyCite(${i}, '${escStr(c.text)}', '${escStr(c.apa)}')">Copiar</button>
+    </div>`).join('');
+}
+
+function escStr(s) { return s.replace(/'/g, "\\'").replace(/"/g, '\\"'); }
+
+function copyCite(i, text, apa) {
+  const full = `"${text}" ${apa}`;
+  navigator.clipboard.writeText(full).then(() => {
+    const btn = document.getElementById('cb' + i);
+    if (btn) { btn.textContent = '✓ Copiado'; btn.classList.add('copied'); setTimeout(() => { btn.textContent = 'Copiar'; btn.classList.remove('copied'); }, 2000); }
+  });
+}
+
+// ======================================================
+// GLOSSARY
+// ======================================================
+
+function renderGlossary() {
+  filterGloss();
+}
+
+function filterGloss() {
+  const q = document.getElementById('glossSearch').value.toLowerCase();
+  const filtered = GLOSSARY.filter(g => g.term.toLowerCase().includes(q) || g.def.toLowerCase().includes(q));
+  document.getElementById('glossList').innerHTML = filtered.map(g => `
+    <div class="gloss-item">
+      <div class="gloss-term">${g.term}</div>
+      <div class="gloss-def">${g.def}</div>
+      <div class="gloss-example">${g.example}</div>
+    </div>`).join('') || '<p style="color:var(--text-dim);padding:20px 0">No se encontraron resultados.</p>';
+}
+
+// ======================================================
+// SUMMARY
+// ======================================================
+
+function renderSummary() {
+  renderSubtemas();
+  renderTabla();
+  renderMapa();
+}
+
+function renderSubtemas() {
+  const subtemas = [
+    { title: "1. Poder de la Escasez", summary: "Punto de partida del capítulo. Costa Coffee junto al London Eye tiene poder porque no hay alternativas cercanas. Pero el poder no es ilimitado: la Cúpula del Milenio era única y fracasó. Con un solo precio, las empresas no aprovechan al máximo su poder.", ex: "London Eye / Costa Coffee, Cúpula del Milenio" },
+    { title: "2. Las Tres Estrategias", summary: "Objetivo individual (evaluar cada cliente: Amazon con cookies), objetivo grupal (precios por categoría: Disney World para residentes), autoincriminación (productos diferenciados: Costa Comercio Justo, Starbucks).", ex: "Amazon, Disney World, AMT Waterloo, Costa Coffee, Starbucks" },
+    { title: "3. Sensibilidad al Precio", summary: "No depende de los ingresos sino de las alternativas disponibles. Quien tiene opciones es sensible al precio aunque sea rico. Quien no tiene opciones, es insensible aunque sea pobre. Las empresas cobran más al insensible.", ex: "Ejecutivos de Shell en AMT, turistas vs. residentes en Disney, viajeros de negocios en clase ejecutiva" },
+    { title: "4. Supermercados", summary: "M&S cobra 15% más en Liverpool Street que en Moorgate (500 m de distancia). Sainsbury coloca productos premium sin alternativas baratas a la vista en el West End. Wholefoods no es más caro en productos idénticos: la diferencia está en qué productos se ven primero.", ex: "M&S Liverpool vs. Moorgate, Sainsbury West End vs. Dalston, Wholefoods vs. Safeway" },
+    { title: "5. Las Fisuras", summary: "Primera: los ricos compran barato → solución: sabotear el producto barato (IBM, trenes, salas de espera). Segunda: el producto se revende → solución: usar servicios o perecederos; o barreras como la codificación regional de DVD.", ex: "IBM LaserWriter E, trenes franceses sin techo, salas de espera de aeropuertos, codificación regional DVD" },
+    { title: "6. ¿Cuándo es Eficiente?", summary: "TrainCorp (ineficiente): la discriminación solo redistribuye, quitando el asiento al que más lo valora. PillCorp (eficiente/win-win): abre un mercado nuevo sin afectar el existente. La regla: eficiente si crea transacciones nuevas; ineficiente si solo desplaza las existentes.", ex: "TrainCorp, PillCorp y el taxista de Camerún" },
+  ];
+
+  document.getElementById('subtemas').innerHTML = subtemas.map(s => `
+    <div class="card">
+      <h2 style="margin-top:0">${s.title}</h2>
+      <p>${s.summary}</p>
+      <div style="font-size:12px;color:var(--text-dim)"><strong style="color:var(--gold);font-size:11px;letter-spacing:0.06em">EJEMPLOS DEL LIBRO</strong> — ${s.ex}</div>
+    </div>`).join('');
+}
+
+function renderTabla() {
+  document.getElementById('tabla').innerHTML = `
+    <table>
+      <thead><tr>
+        <th>Estrategia</th><th>Descripción</th><th>Ejemplo Libro</th><th>Ventaja</th><th>Limitación</th>
+      </tr></thead>
+      <tbody>
+        <tr><td><span class="badge">Objetivo individual</span></td><td>Cobrar a cada cliente según su máxima disposición a pagar</td><td>Amazon con cookies de rastreo</td><td>Máxima extracción de valor</td><td>Requiere mucha info; muy impopular</td></tr>
+        <tr><td><span class="badge">Objetivo grupal</span></td><td>Precios distintos por grupos identificables</td><td>Disney World: 50%+ descuento a residentes de Florida</td><td>Fácil de aplicar; socialmente aceptada</td><td>Menos precisa; riesgo de reventa</td></tr>
+        <tr><td><span class="badge">Autoincriminación</span></td><td>El cliente se delata eligiendo el producto más caro</td><td>Costa Coffee + Comercio Justo; Starbucks</td><td>Sutil; el cliente no protesta</td><td>Requiere diseño de variantes de producto</td></tr>
+      </tbody>
+    </table>
+    <table>
+      <thead><tr>
+        <th>Caso</th><th>¿Abre mercado nuevo?</th><th>¿Quién gana?</th><th>¿Es eficiente?</th>
+      </tr></thead>
+      <tbody>
+        <tr><td>TrainCorp</td><td>No — mismos pasajeros</td><td>Solo la empresa (y mal)</td><td><span class="badge badge-red">Ineficiente</span></td></tr>
+        <tr><td>PillCorp</td><td>Sí — taxista de Camerún</td><td>Empresa + pacientes pobres + ricos</td><td><span class="badge badge-green">Eficiente (Win-Win)</span></td></tr>
+      </tbody>
+    </table>`;
+}
+
+function renderMapa() {
+  document.getElementById('mapaM').innerHTML = `
+    <div class="mindmap">
+      <div class="mm-center">Capítulo 2 — Discriminación de Precios</div>
+      <div class="mm-branches">
+        <div class="mm-branch">
+          <div class="mm-branch-title">⚡ Poder de Escasez</div>
+          <div class="mm-leaf">London Eye / Costa Coffee</div>
+          <div class="mm-leaf">Cúpula del Milenio (fracaso)</div>
+          <div class="mm-leaf">Poder real pero no ilimitado</div>
+        </div>
+        <div class="mm-branch">
+          <div class="mm-branch-title">🎯 3 Estrategias</div>
+          <div class="mm-leaf">Individual (Amazon cookies)</div>
+          <div class="mm-leaf">Grupal (Disney, AMT Waterloo)</div>
+          <div class="mm-leaf">Autoincriminación (Costa, Starbucks)</div>
+        </div>
+        <div class="mm-branch">
+          <div class="mm-branch-title">📊 Sensibilidad al Precio</div>
+          <div class="mm-leaf">No depende de ingresos</div>
+          <div class="mm-leaf">Depende de alternativas</div>
+          <div class="mm-leaf">Ejecutivos Shell = sensibles</div>
+        </div>
+        <div class="mm-branch">
+          <div class="mm-branch-title">🛒 Supermercados</div>
+          <div class="mm-leaf">M&S: 15% más caro en estación</div>
+          <div class="mm-leaf">Sainsbury: selección visible</div>
+          <div class="mm-leaf">Wholefoods: básicos iguales, premium visible</div>
+          <div class="mm-leaf">Rebajas estratégicas (volátiles)</div>
+        </div>
+        <div class="mm-branch">
+          <div class="mm-branch-title">🔧 Fisuras</div>
+          <div class="mm-leaf">1ª: ricos compran barato → sabotaje</div>
+          <div class="mm-leaf">2ª: reventa → servicios/perecederos</div>
+          <div class="mm-leaf">IBM chip lento, DVD regional</div>
+        </div>
+        <div class="mm-branch">
+          <div class="mm-branch-title">⚖️ ¿Eficiente?</div>
+          <div class="mm-leaf">TrainCorp → ineficiente</div>
+          <div class="mm-leaf">PillCorp → win-win</div>
+          <div class="mm-leaf">Clave: ¿abre mercado nuevo?</div>
+        </div>
+      </div>
+    </div>`;
+}
+
+// ======================================================
+// NAV
+// ======================================================
+
+function showSection(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+function showTab(id, btn) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.display = 'block';
+  t.style.animation = 'none';
+  requestAnimationFrame(() => { t.style.animation = 'fadeInOut 2s forwards'; });
+  setTimeout(() => { t.style.display = 'none'; }, 2100);
 }
 </script>
-
 </body>
 </html>
