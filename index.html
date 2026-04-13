@@ -258,7 +258,7 @@
   .feedback-text { font-size: 14px; color: var(--text); line-height: 1.65; }
 
   /* SCORE */
-  .score-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px; }
+  .score-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 20px; }
   .score-card {
     background: var(--surface); border: 1px solid var(--border);
     border-radius: 6px; padding: 14px 16px; text-align: center;
@@ -421,7 +421,7 @@
     nav { padding: 0 12px; gap: 0; }
     nav button { padding: 0 10px; font-size: 12px; }
     .section { padding: 32px 16px 60px; }
-    .score-grid { grid-template-columns: repeat(2, 1fr); }
+    .score-grid { grid-template-columns: repeat(3, 1fr); }
   }
 </style>
 </head>
@@ -513,6 +513,7 @@
 // ======================================================
 
 const QUESTIONS = [
+  // ── PREGUNTA 1 ─────────────────────────────────────────────────────────────
   {
     id: 1,
     text: "Explica el concepto de fijación de precios en función del cliente (discriminación de precios) tal como lo presenta Harford en el Capítulo 2. ¿Cuáles son las tres estrategias principales y cómo se aplican en el libro?",
@@ -526,6 +527,7 @@ const QUESTIONS = [
       { term: "Sensibilidad al precio", def: "Qué tanto cambia la demanda de un cliente cuando varía el precio (también: elasticidad al precio)." },
     ]
   },
+  // ── PREGUNTA 2 ─────────────────────────────────────────────────────────────
   {
     id: 2,
     text: "¿Cuándo es eficiente y cuándo es ineficiente la fijación de precios en función del cliente? Analiza los casos de TrainCorp y PillCorp presentados por Harford.",
@@ -539,9 +541,10 @@ const QUESTIONS = [
       { term: "Apertura de mercado", def: "Cuando la discriminación crea ventas nuevas sin afectar las existentes (caso PillCorp: taxista de Camerún)." },
     ]
   },
+  // ── PREGUNTA 3 ─────────────────────────────────────────────────────────────
   {
     id: 3,
-    text: "Explica la estrategia de autoincriminación con los ejemplos del Café de Comercio Justo (Costa Coffee) y Starbucks. ¿Por qué Harford la considera la más inteligente de las tres?",
+    text: "Explica la estrategia de autoincriminación con los ejemplos del Café de Comercio Justo (Costa Coffee) y Starbucks. ¿Por qué Harford la considera la más inteligente de las tres estrategias de discriminación de precios?",
     keywords: ["Autoincriminación","Café de Comercio Justo","Costa Coffee","Starbucks","Señalización","Sensibilidad al precio"],
     vocab: [
       { term: "Autoincriminación", def: "El cliente elige el producto más caro, revelando inconscientemente que no le importa el precio." },
@@ -552,6 +555,7 @@ const QUESTIONS = [
       { term: "Producto diferenciado", def: "Variantes ligeramente distintas del mismo producto usadas para separar tipos de clientes." },
     ]
   },
+  // ── PREGUNTA 4 ─────────────────────────────────────────────────────────────
   {
     id: 4,
     text: "Analiza las estrategias de precios de los supermercados según Harford. Usa los ejemplos de Marks & Spencer, Sainsbury y Wholefoods/Safeway para ilustrar tu respuesta.",
@@ -565,6 +569,7 @@ const QUESTIONS = [
       { term: "Precio aleatorio", def: "Variación imprevisible de precios que dificulta la comparación y beneficia al supermercado." },
     ]
   },
+  // ── PREGUNTA 5 ─────────────────────────────────────────────────────────────
   {
     id: 5,
     text: "Explica el concepto de 'fisuras' en las estrategias de discriminación de precios y cómo las empresas intentan resolverlas. Usa los ejemplos de la impresora IBM, los trenes franceses y los DVD.",
@@ -576,6 +581,146 @@ const QUESTIONS = [
       { term: "Inherente", def: "Fisura que forma parte esencial del producto: los DVD y medicamentos son caros, portátiles y no perecederos." },
       { term: "Codificación regional", def: "Sistema para que un DVD comprado en EE.UU. no funcione en Europa. Intento de evitar la reventa entre mercados." },
       { term: "Perecedero", def: "Producto que se deteriora (café, sándwich). No puede revenderse, por eso la discriminación funciona bien." },
+    ]
+  },
+  // ── PREGUNTA 6 ─────────────────────────────────────────────────────────────
+  {
+    id: 6,
+    text: "¿Qué es el poder de la escasez y cuáles son sus límites? Explica usando el contraste entre el London Eye y la Cúpula del Milenio, y relaciona este concepto con el alquiler que paga Costa Coffee.",
+    keywords: ["Poder de la escasez","London Eye","Cúpula del Milenio","Alquiler","Recurso escaso","Límite del poder"],
+    vocab: [
+      { term: "Poder de la escasez", def: "Capacidad de cobrar por encima del coste de producción gracias a controlar un recurso del que no hay sustitutos cercanos." },
+      { term: "Escasez relativa", def: "No es la cantidad absoluta de un bien lo que importa, sino cuánto escasea respecto a la demanda que existe." },
+      { term: "La escasez está en alquiler", def: "El propietario del local captura parte del poder de escasez cobrando un alquiler más alto. Costa no se queda con todo el beneficio de su ubicación." },
+      { term: "Sustituto", def: "Bien o servicio que puede reemplazar a otro. Si hay sustitutos cercanos, el poder de escasez se reduce." },
+      { term: "Unicidad no garantiza éxito", def: "La Cúpula del Milenio era única pero fracasó. La escasez da poder solo si los clientes valoran suficiente lo que ofreces." },
+      { term: "Dilema del precio único", def: "Con un solo precio, la empresa debe elegir entre margen alto (pocas ventas) o margen bajo (muchas ventas). Ninguna opción es óptima." },
+    ]
+  },
+  // ── PREGUNTA 7 ─────────────────────────────────────────────────────────────
+  {
+    id: 7,
+    text: "Harford afirma que la sensibilidad al precio no depende del nivel de ingresos, sino de las alternativas disponibles. Explica este concepto y desarrolla al menos tres ejemplos del libro que lo ilustren.",
+    keywords: ["Sensibilidad al precio","Elasticidad","Alternativas disponibles","Ingresos","Ejecutivos Shell","Disney World","AMT Waterloo"],
+    vocab: [
+      { term: "Sensibilidad al precio (elasticidad)", def: "Qué tanto cambia la conducta de compra cuando varía el precio. Depende de las alternativas, no del ingreso." },
+      { term: "Cliente insensible al precio", def: "Compra igual aunque el precio suba. Tiene pocas opciones o no tiene tiempo/ganas de buscar alternativas." },
+      { term: "Cliente sensible al precio", def: "Deja de comprar ante pequeñas subidas. Tiene muchas alternativas cercanas y las compara activamente." },
+      { term: "AMT Waterloo", def: "Cafetería en la estación de Londres que da 10% de descuento a trabajadores del área, aunque entre ellos haya ejecutivos de Shell (ricos pero con muchas opciones)." },
+      { term: "Turista vs. vecino (Disney)", def: "El turista va una sola vez sin importar el precio (insensible). El vecino puede ir muchas veces si es barato (sensible)." },
+      { term: "Clase ejecutiva aérea", def: "Cara porque las empresas pagan los billetes sin negociar: son insensibles al precio aunque sean grandes corporaciones." },
+    ]
+  },
+  // ── PREGUNTA 8 ─────────────────────────────────────────────────────────────
+  {
+    id: 8,
+    text: "Analiza la estrategia del 'objetivo grupal' a través de los ejemplos de Disney World en Florida y la cafetería AMT en la estación Waterloo. ¿Por qué Harford dice que los descuentos a ciertos grupos no son un acto de generosidad sino de estrategia económica pura?",
+    keywords: ["Objetivo grupal","Disney World","AMT Waterloo","Descuento estratégico","Generosidad aparente","Sensibilidad al precio"],
+    vocab: [
+      { term: "Objetivo grupal", def: "Discriminación de precios de segundo grado: distintos precios para grupos identificables por características observables." },
+      { term: "Descuento estratégico", def: "Reducción de precio no motivada por solidaridad sino por diferencias en sensibilidad al precio entre grupos." },
+      { term: "Residentes vs. turistas (Disney)", def: "Los turistas pagan precio pleno porque van solo una vez. Los residentes, más sensibles al precio, reciben más del 50% de descuento." },
+      { term: "Trabajadores de la zona (AMT)", def: "Con muchas cafeterías a su alcance, son más sensibles al precio que los viajeros de paso que solo ven dos opciones." },
+      { term: "Aceptación social", def: "El objetivo grupal es la forma más socialmente aceptada de discriminación de precios porque parece justa (descuentos a estudiantes, ancianos, etc.)." },
+      { term: "Rico y sensible al precio", def: "Un ejecutivo de Shell puede ser más sensible al precio que un turista con bajo ingreso, si tiene más alternativas disponibles." },
+    ]
+  },
+  // ── PREGUNTA 9 ─────────────────────────────────────────────────────────────
+  {
+    id: 9,
+    text: "Explica la paradoja moral que Harford señala respecto a los DVD y los medicamentos para el VIH/sida. ¿Por qué la misma persona puede indignarse por una y defender la otra, siendo económicamente análogas?",
+    keywords: ["Paradoja moral","DVD","Medicamentos VIH","Fijación de precios internacional","Arbitraje","Codificación regional","PillCorp"],
+    vocab: [
+      { term: "Arbitraje entre mercados", def: "Comprar un producto barato en un mercado y revenderlo caro en otro, destruyendo la discriminación de precios." },
+      { term: "Codificación regional (DVD)", def: "Barrera técnica para impedir que DVDs baratos de un país se usen en otro con precios más altos." },
+      { term: "Medicamentos y países pobres", def: "Las farmacéuticas venden más caro en países ricos y quisieran vender barato en los pobres, pero temen el arbitraje de regreso." },
+      { term: "Paradoja de la intuición moral", def: "Harford señala que quien se indigna por no poder usar un DVD de otro país a menudo es el mismo que exige medicamentos baratos para países pobres, siendo ambas situaciones económicamente idénticas." },
+      { term: "Discriminación de precios internacional", def: "Aplicar distintos precios en distintos países según la disposición a pagar de cada mercado. Eficiente si no hay filtraciones entre mercados." },
+      { term: "Filtraciones (leakage)", def: "Medicamentos canadienses más baratos que se reexportan a EE.UU., amenazando el sistema de precios diferenciados de las farmacéuticas." },
+    ]
+  },
+  // ── PREGUNTA 10 ────────────────────────────────────────────────────────────
+  {
+    id: 10,
+    text: "¿Qué son las temporadas de rebajas estratégicas y por qué los supermercados prefieren hacer descuentos drásticos y rotativos en lugar de bajar los precios un poco todo el año? Explica la lógica económica detrás de esta estrategia.",
+    keywords: ["Rebajas estratégicas","Precios volátiles","Cazadores de ofertas","Compradores leales","Elemento fortuito","Precios intermedios"],
+    vocab: [
+      { term: "Rebajas estratégicas", def: "Descuentos drásticos (30–50%) aplicados de forma rotatoria e impredecible, en lugar de bajadas constantes y moderadas." },
+      { term: "Cazador de ofertas", def: "Cliente muy sensible al precio que busca activamente descuentos y compra lo que sea que esté rebajado esa semana." },
+      { term: "Comprador leal / por necesidad", def: "Cliente que compra un producto específico independientemente del precio (ej: compra para una receta determinada)." },
+      { term: "Precios intermedios estables — por qué no funcionan", def: "No son suficientemente bajos para atraer cazadores de ofertas ni suficientemente altos para maximizar margen con compradores leales. El peor de los dos mundos." },
+      { term: "Elemento fortuito", def: "La variabilidad aleatoria de los precios impide que los clientes predigan qué estará rebajado y planifiquen sus compras, beneficiando al supermercado." },
+      { term: "Recargo disfrazado de precio normal", def: "Harford sugiere interpretar las rebajas al revés: el precio 'rebajado' es el real; el 'normal' es en realidad un recargo para quienes no prestan atención." },
+    ]
+  },
+  // ── PREGUNTA 11 ────────────────────────────────────────────────────────────
+  {
+    id: 11,
+    text: "Harford sostiene que 'todo negocio bien administrado buscaría cobrarle a cada cliente el precio máximo que ese cliente estuviera dispuesto a pagar'. ¿Qué implicaciones tiene esta afirmación para el consumidor? ¿Cómo puede el consumidor protegerse según el libro?",
+    keywords: ["Máxima disposición a pagar","Consumidor","Protección del consumidor","Comparar precios","Atención al precio","Elemento fortuito"],
+    vocab: [
+      { term: "Disposición máxima a pagar", def: "El precio máximo que un cliente pagaría antes de decidir no comprar. Las empresas intentan cobrar exactamente este monto." },
+      { term: "Poder del consumidor atento", def: "El antídoto más efectivo contra la discriminación de precios es comparar activamente: mirar precios, buscar alternativas, no comprar impulsivamente." },
+      { term: "La pereza crea poder de escasez", def: "Harford dice que muchas veces somos nosotros mismos quienes le damos poder de escasez a la empresa con nuestra pereza para caminar o comparar." },
+      { term: "Chequeo de la realidad n.° 1", def: "Harford nos recuerda que las empresas no son todopoderosas: su poder de escasez es limitado y depende de que nosotros no busquemos alternativas." },
+      { term: "Comprar barato (no ir a tienda barata)", def: "El consejo práctico de Harford: la clave no es encontrar una tienda barata, sino elegir el producto correcto dentro de cualquier tienda." },
+      { term: "Transparencia de precios e Internet", def: "El acceso fácil a comparar precios online reduce el poder de escasez de las empresas, aunque también puede desincentivar descuentos entre mercados." },
+    ]
+  },
+  // ── PREGUNTA 12 ────────────────────────────────────────────────────────────
+  {
+    id: 12,
+    text: "El caso de Amazon y las cookies de rastreo ilustra el 'objetivo individual' en la discriminación de precios. Explica cómo funcionaba esta estrategia, por qué fracasó y qué dice Harford sobre la tensión entre eficiencia empresarial y reacción del consumidor.",
+    keywords: ["Amazon","Cookies de rastreo","Objetivo individual","Privacidad","Reacción del consumidor","Automatización del precio"],
+    vocab: [
+      { term: "Cookies de rastreo", def: "Archivos que Amazon instalaba en los ordenadores de los usuarios para registrar su historial de compras y ofrecer precios personalizados." },
+      { term: "Objetivo individual automatizado", def: "Amazon intentó aplicar discriminación de primer grado a escala masiva usando tecnología: distintos precios del mismo libro para distintos usuarios." },
+      { term: "Descubrimiento y protesta", def: "Los clientes notaron que al borrar las cookies obtenían precios más bajos. La protesta pública obligó a Amazon a abandonar la práctica." },
+      { term: "Impopularidad del objetivo individual", def: "Aunque es la estrategia más eficiente económicamente, es la más rechazada socialmente cuando se descubre. La percepción de trato injusto es muy fuerte." },
+      { term: "Tarjetas de descuento en supermercados", def: "Intento más sutil de objetivo individual: a cambio de descuentos, el supermercado registra qué productos compras y puede personalizarte ofertas." },
+      { term: "Tensión eficiencia-aceptación", def: "Cuanto más eficiente es una estrategia de discriminación (más se acerca al precio individual), más impopular suele ser cuando los consumidores la descubren." },
+    ]
+  },
+  // ── PREGUNTA 13 ────────────────────────────────────────────────────────────
+  {
+    id: 13,
+    text: "Compara la discriminación de precios en la industria tecnológica (IBM, Intel, software) con la de la industria de transporte (trenes, aerolíneas). ¿Qué tienen en común y en qué se diferencian sus estrategias para resolver las 'fisuras'?",
+    keywords: ["IBM","Intel","Software","Trenes","Aerolíneas","Fisuras","Sabotaje deliberado","Producto degradado"],
+    vocab: [
+      { term: "Estructura de costes tecnológica", def: "Los productos tecnológicos tienen altos costes de investigación pero bajos costes de producción marginal, lo que hace especialmente atractiva la discriminación de precios." },
+      { term: "Versión profesional vs. estándar", def: "El software 'profesional' se diseña primero completo; la versión más barata se obtiene desactivando funciones. El coste de producción de ambas es idéntico (el mismo CD)." },
+      { term: "IBM LaserWriter E", def: "Impresora idéntica a la de alta gama salvo por un chip que la ralentiza. El chip extra costaba dinero: IBM pagó para hacer el producto peor." },
+      { term: "Incomodidad de tercera clase (trenes)", def: "Sin techo, sin tapizado, sin mesas: diseñado para que quien puede pagar segunda clase no opte por tercera. Solución análoga al chip de IBM." },
+      { term: "Salas de espera de aeropuertos", def: "Deliberadamente incómodas para que el pasajero que puede pagar clase preferente no renuncie a ese billete por comodidad en sala gratuita." },
+      { term: "Solución análoga, industria distinta", def: "Tanto en tecnología como en transporte, la respuesta a la primera fisura es la misma: hacer el producto barato menos deseable de forma artificial." },
+    ]
+  },
+  // ── PREGUNTA 14 ────────────────────────────────────────────────────────────
+  {
+    id: 14,
+    text: "Harford describe dos 'chequeos de la realidad' en el Capítulo 2. ¿Qué advierte en cada uno? ¿Por qué es importante que tanto consumidores como empresas conozcan estos límites de la discriminación de precios?",
+    keywords: ["Chequeo de la realidad","Poder de la escasez","Fisuras","Límites empresariales","Palomitas de maíz","Vino en restaurantes"],
+    vocab: [
+      { term: "Chequeo n.° 1: ¿tiene la empresa poder de escasez?", def: "Harford advierte que las empresas no son todopoderosas. Muchas veces el 'poder' que tienen se lo damos nosotros con nuestra pereza para buscar alternativas." },
+      { term: "Chequeo n.° 2: ¿pueden las empresas arreglar las fisuras?", def: "Harford advierte a los directivos que antes de aplicar discriminación de precios deben identificar y resolver las fisuras, o la estrategia colapsará." },
+      { term: "Palomitas de maíz en el cine", def: "Son caras no porque 'ya estás dentro', sino porque es discriminación de precios: quien va en cita no quiere parecer tacaño (insensible al precio)." },
+      { term: "Vino caro en restaurantes", def: "No es poder de escasez puro: los restaurantes tienen competencia. La razón real es que el coste del restaurante es el espacio en la mesa, y el vino repercute el tiempo de ocupación." },
+      { term: "Límites del poder empresarial", def: "Ninguna empresa puede cobrar infinito. El cliente siempre puede elegir no comprar, buscar un sustituto o cambiar de hábito." },
+      { term: "Pereza como fuente de poder empresarial", def: "Cuando no comparamos precios, no caminamos hasta la tienda del lado o no buscamos alternativas, nosotros mismos creamos el poder de escasez de la empresa." },
+    ]
+  },
+  // ── PREGUNTA 15 ────────────────────────────────────────────────────────────
+  {
+    id: 15,
+    text: "Elige un concepto del Capítulo 2 que consideres el más importante para entender cómo funcionan los mercados reales. Defiende tu elección explicando el concepto, cómo aparece en el libro y por qué es relevante fuera del libro, en la vida cotidiana.",
+    keywords: ["Concepto clave","Aplicación real","Poder de escasez","Discriminación de precios","Sensibilidad al precio","Fisuras","Eficiencia"],
+    vocab: [
+      { term: "Tesis argumentativa", def: "En este tipo de pregunta debes defender una posición. Comienza tu ensayo dejando claro qué concepto elegiste y por qué lo consideras el más importante." },
+      { term: "Evidencia del libro", def: "Usa al menos dos ejemplos concretos de Harford para demostrar que el concepto es central en el capítulo." },
+      { term: "Aplicación cotidiana", def: "Piensa en situaciones de tu propia vida: supermercados, cines, Netflix, Uber, aerolíneas, apps de delivery. ¿Dónde ves el concepto en acción?" },
+      { term: "Relevancia económica", def: "Explica brevemente qué entiendes mejor del funcionamiento de los mercados gracias a este concepto." },
+      { term: "Cita de apoyo", def: "Incluye al menos una cita de Harford (2008) en formato APA que respalde tu argumento central." },
+      { term: "Conclusión evaluativa", def: "Termina valorando qué implicaciones prácticas tiene este concepto: ¿cómo cambia la forma en que consumes o en que ves los precios?" },
     ]
   },
 ];
@@ -700,89 +845,414 @@ function copyEssay() {
 }
 
 // ======================================================
-// AI FEEDBACK
+// ANALIZADOR LOCAL — funciona en GitHub Pages sin API
 // ======================================================
 
-async function requestFeedback() {
+// ── Base de conocimiento del libro ──────────────────────────────────────────
+
+const CONCEPTOS_LIBRO = {
+  "poder de la escasez":       ["poder de la escasez","poder de escasez","scarcity power","recurso escaso","escasez"],
+  "discriminación de precios": ["discriminación de precios","fijación de precios en función","price discrimination","fijación por cliente","cobrar precios distintos"],
+  "objetivo individual":       ["objetivo individual","primer grado","discriminación de primer","individual targeting","cobrar a cada cliente","caso a caso"],
+  "objetivo grupal":           ["objetivo grupal","segundo grado","discriminación de segundo","descuento para","descuentos para","grupo objetivo"],
+  "autoincriminación":         ["autoincriminación","autoincriminacion","tercer grado","se delata","se autoincrimina","autofijación","self-selection","cliente revela"],
+  "sensibilidad al precio":    ["sensibilidad al precio","elasticidad","insensible al precio","sensible al precio","elastic","inelástico","inelastic"],
+  "fisuras":                   ["fisura","fisuras","primera fisura","segunda fisura","leakage","vulnerabilidad"],
+  "sabotaje deliberado":       ["sabotaje deliberado","degradar","degradación","chip adicional","chip que","hacerla más lenta","hacer más lento"],
+  "eficiencia económica":      ["eficiencia","eficiente","ineficiente","eficiencia económica","win-win","mejora de pareto","pareto","situación win"],
+  "apertura de mercado":       ["apertura de mercado","mercado nuevo","nuevo mercado","abre un mercado","transacciones nuevas"],
+  "rebajas estratégicas":      ["rebajas estratégicas","rebajas","temporada de rebajas","precio volátil","precios volátiles","descuentos drásticos","cazador de ofertas","cazadores de ofertas"],
+  "disposición a pagar":       ["disposición a pagar","disposición máxima","máximo que pagaría","willingness to pay","dispuesto a pagar"],
+  "alternativas disponibles":  ["alternativas disponibles","muchas opciones","opciones cercanas","sustitutos","sin alternativas","sin opciones"],
+  "alimentos orgánicos":       ["orgánico","orgánicos","ecológico","ecológicos","alimentos orgánicos","alimentos ecológicos","orgánica"],
+  "paradoja moral":            ["paradoja moral","paradoja","contradicción","indignación","intuición moral"],
+  "arbitraje":                 ["arbitraje","arbitraje entre mercados","reexport","filtraciones","leakage entre"],
+  "precio uniforme":           ["precio uniforme","precio único","un solo precio","mismo precio para todos"],
+  "producto perecedero":       ["perecedero","perecederos","no perecedero","se deteriora","no puede revenderse"],
+  "chequeo de la realidad":    ["chequeo de la realidad","chequeo","realidad","poder real","límite del poder","límites"],
+  "cookies amazon":            ["cookies","cookie de rastreo","historial de compras","rastreo individual","tarjeta de descuento"],
+};
+
+const EJEMPLOS_LIBRO = {
+  "london eye / costa coffee": ["london eye","costa coffee","ojo de Londres","noria"],
+  "cúpula del milenio":        ["cúpula del milenio","cupula del milenio","millennium dome"],
+  "comercio justo":            ["comercio justo","cafédirect","cafedirect","fair trade"],
+  "starbucks":                 ["starbucks","capuchino grande","café moca","chocolate blanco"],
+  "amazon cookies":            ["amazon","cookies","cookie","rastreo"],
+  "disney world":              ["disney","disney world","residentes de florida","florida"],
+  "amt waterloo":              ["amt","waterloo","trabajadores de la zona","cafetería amt"],
+  "marks & spencer":           ["marks & spencer","marks and spencer","m&s","liverpool street","moorgate"],
+  "sainsbury":                 ["sainsbury","tottenham court","dalston","west end"],
+  "wholefoods / safeway":      ["wholefoods","whole foods","safeway","washington"],
+  "ibm impresora":             ["ibm","laserwriter","impresora","chip adicional"],
+  "trenes franceses":          ["trenes franceses","tren","vagones de tercera","tercera clase","bancos de madera","sin techo"],
+  "traincorp":                 ["traincorp","train corp","empresa ferroviaria","billete de 50","billete de 100"],
+  "pillcorp":                  ["pillcorp","pill corp","medicamento","vih","sida","taxista de camerún","camerun","taxista"],
+  "aeropuertos":               ["aeropuerto","sala de espera","clase preferente","primera clase"],
+  "dvd regional":              ["dvd","codificación regional","codificacion regional","regional"],
+  "intel":                     ["intel","chip de inferior","procesador","chip superior"],
+  "software versiones":        ["software","versión profesional","paquete profesional","funciones desactivadas","cd"],
+  "palomitas cine":            ["palomitas","cine","golosinas","sala de cine"],
+  "vino restaurante":          ["vino","restaurante","restaurantes","caro en restaurante"],
+  "alimentos orgánicos":       ["orgánico","orgánicos","ecológico","leche orgánica","alimentos orgánicos"],
+  "medicamentos canadienses":  ["canadá","canadienses","medicamentos canadienses","farmacéutica"],
+};
+
+const CONECTORES_ESTRUCTURA = {
+  intro:       ["en este ensayo","el presente ensayo","a lo largo","el objetivo","en el capítulo","harford","tim harford","el economista camuflado","el libro"],
+  desarrollo:  ["por ejemplo","en primer lugar","en segundo lugar","en tercer lugar","por otro lado","además","asimismo","sin embargo","no obstante","en cambio","a su vez","es decir","esto significa","cabe destacar","cabe mencionar","en este sentido"],
+  conclusion:  ["en conclusión","en síntesis","para concluir","finalmente","en resumen","como conclusión","podemos concluir","se puede concluir","en definitiva"],
+};
+
+// Errores ortográficos frecuentes de hispanohablantes
+const ORTOGRAFIA_ERRORES = [
+  // [regex, descripción del error, corrección sugerida]
+  [/\baver\b/gi,              "«aver» → debe ser «haber» (verbo auxiliar)",         "haber"],
+  [/\ba ver\b(?! si)/gi,      "posible confusión «a ver» / «haber»",                "revisar contexto"],
+  [/\bvalla\b/gi,             "«valla» (cerca) vs. «vaya» (verbo ir)",               "¿quisiste decir «vaya»?"],
+  [/\bhalla\b/gi,             "«halla» → ¿quisiste decir «haya» o «alla»?",          "revisar contexto"],
+  [/\bque\b\s+\bel\b\s+\bprecio\b/gi, null, null], // falso positivo — ignorar
+  [/\bporque\b\s+\bno\b/gi,  null, null],
+  [/\bmas\b(?!\s+[a-z])/gi,  "«mas» sin tilde → si es «pero» debe ser «más»",       "más"],
+  [/\bsi\b\s+(?:mismo|misma)\b/gi, "«si mismo» → debe escribirse «sí mismo» (con tilde)", "sí mismo"],
+  [/\besta\b\s+(?:estrategia|empresa|situación|política)/gi, "posible «esta» sin tilde cuando debería ser «está»", "revisar tilde"],
+  [/\bel\s+cual\b.*?\bla\s+cual\b/gi, null, null],
+  [/\bque\s+se\s+le\b/gi, null, null],
+  [/asimesmo/gi,              "«asimesmo» → debe ser «asimismo»",                   "asimismo"],
+  [/\btraer\s+a\s+colacion\b/gi, "«colacion» → debe tener tilde: «colación»",       "colación"],
+  [/\beconomia\b/gi,          "«economia» → falta tilde: «economía»",               "economía"],
+  [/\banalisis\b/gi,          "«analisis» → falta tilde: «análisis»",               "análisis"],
+  [/\bcaracteristica/gi,      "falta tilde: «característica»",                      "característica"],
+  [/\bpractica\b(?!\s+de|\s+para)/gi, "posible «practica» sin tilde → «práctica»", "práctica"],
+  [/\beconomico\b/gi,         "falta tilde: «económico»",                           "económico"],
+  [/\beconomicos\b/gi,        "falta tilde: «económicos»",                          "económicos"],
+  [/\btecnica\b/gi,           "posible «tecnica» sin tilde → «técnica»",            "técnica"],
+  [/\bultimo\b/gi,            "falta tilde: «último»",                              "último"],
+  [/\bultimos\b/gi,           "falta tilde: «últimos»",                             "últimos"],
+  [/\bpublico\b/gi,           "posible falta de tilde: «público»",                  "público"],
+  [/\bespecífico\b/gi,        null, null], // correcto, ignorar
+  [/\bespecifico\b/gi,        "falta tilde: «específico»",                          "específico"],
+  [/\bademás,\b/gi,           null, null], // correcto
+  [/\bmas,\b/gi,              "«mas,» → si es adversativo debe ser «más,»",         "más,"],
+  [/\bpor que\b(?!\s+\?)/gi, "«por que» → en afirmaciones suele ser «porque» (una palabra)", "porque"],
+  [/\bque\s+el\s+precio\b/gi, null, null],
+  [/\bno\s+obstante\b/gi,    null, null], // correcto
+  [/\bsin\s+embargo\b/gi,    null, null], // correcto
+  [/\basimismo\b/gi,         null, null], // correcto
+  [/\bHarfort\b/g,           "«Harfort» → el apellido correcto es «Harford»",       "Harford"],
+  [/\bHerford\b/g,           "«Herford» → el apellido correcto es «Harford»",       "Harford"],
+  [/\bHarford\b/g,           null, null], // correcto
+  [/\bTimothy\b/g,           null, null],
+];
+
+// Formato APA esperado: (Harford, 2008, p. XX) o (Harford, 2008, pp. XX-XX)
+const APA_REGEX       = /\(Harford,\s*200[78],\s*p{1,2}\.\s*\d+[–\-]?\d*\)/gi;
+const APA_LOOSE_REGEX = /harford.*200[78]/gi; // mención sin formato correcto
+
+// ── Motor de análisis ────────────────────────────────────────────────────────
+
+function requestFeedback() {
   const essay = document.getElementById('essayBox').value.trim();
   if (essay.length < 30) {
     showToast('Escribe algo antes de pedir corrección');
     return;
   }
 
-  const q = QUESTIONS[currentQ].text;
   const area = document.getElementById('feedbackArea');
+  area.innerHTML = `<div class="feedback-box"><div class="feedback-loading"><div class="spinner"></div> Analizando tu ensayo…</div></div>`;
 
-  area.innerHTML = `<div class="feedback-box"><div class="feedback-loading"><div class="spinner"></div> Analizando tu ensayo con IA…</div></div>`;
-
-  const systemPrompt = `Eres un profesor universitario experto en economía y en el libro "El Economista Camuflado" de Tim Harford. Tu tarea es corregir ensayos de estudiantes que se preparan para una prueba sobre el Capítulo 2 del libro.
-
-Evalúa el ensayo en estas 4 dimensiones y responde SOLO en JSON válido sin markdown:
-{
-  "puntaje_contenido": número del 1 al 10,
-  "puntaje_conceptos": número del 1 al 10,
-  "puntaje_claridad": número del 1 al 10,
-  "puntaje_citas": número del 1 al 10,
-  "bueno": "párrafo en español con lo que hizo bien el estudiante (2-4 oraciones)",
-  "mejorar": "párrafo en español con sugerencias concretas de mejora (2-4 oraciones)",
-  "malo": "string vacío si no hay errores graves, o descripción breve de errores conceptuales si los hay",
-  "sugerencias": "2-3 sugerencias específicas para mejorar, en español, separadas por • "
+  // Pequeño delay para que el spinner sea visible
+  setTimeout(() => {
+    const resultado = analizarEnsayo(essay);
+    mostrarResultado(resultado, area);
+  }, 600);
 }
 
-Sé constructivo, específico y amable. Usa el contexto del libro (Costa Coffee, Starbucks, Disney World, PillCorp, TrainCorp, IBM, supermercados, etc.) para dar retroalimentación contextualizada.`;
+function analizarEnsayo(essay) {
+  const txt   = essay.toLowerCase();
+  const words = essay.trim().split(/\s+/).length;
+  const q     = QUESTIONS[currentQ];
 
-  const userMsg = `Pregunta de la prueba: "${q}"\n\nEnsayo del estudiante:\n${essay}`;
+  // ── 1. CONTENIDO (10 pts) ─────────────────────────────────────────────────
+  // Verifica ejemplos del libro mencionados, pregunta respondida, largo
 
-  try {
-    const res = await fetch("https://api.anthropic.com/v1/messages", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        model: "claude-sonnet-4-20250514",
-        max_tokens: 1000,
-        system: systemPrompt,
-        messages: [{ role: "user", content: userMsg }]
-      })
-    });
-
-    const data = await res.json();
-    const raw = data.content.map(i => i.text || '').join('');
-    const clean = raw.replace(/```json|```/g, '').trim();
-    const fb = JSON.parse(clean);
-
-    const avg = ((fb.puntaje_contenido + fb.puntaje_conceptos + fb.puntaje_claridad + fb.puntaje_citas) / 4).toFixed(1);
-
-    area.innerHTML = `
-      <div class="feedback-box">
-        <h3 style="margin-top:0;margin-bottom:16px">Resultado de la corrección</h3>
-        <div class="score-grid">
-          <div class="score-card"><span class="score-num">${fb.puntaje_contenido}/10</span><div class="score-label">Contenido</div></div>
-          <div class="score-card"><span class="score-num">${fb.puntaje_conceptos}/10</span><div class="score-label">Conceptos</div></div>
-          <div class="score-card"><span class="score-num">${fb.puntaje_claridad}/10</span><div class="score-label">Claridad</div></div>
-          <div class="score-card"><span class="score-num">${fb.puntaje_citas}/10</span><div class="score-label">Citas APA</div></div>
-        </div>
-        <div style="text-align:center;margin-bottom:20px;color:var(--cream-dim);font-size:13px">Promedio: <span style="color:var(--gold);font-family:'DM Mono';font-size:16px;font-weight:500">${avg}/10</span></div>
-
-        <div class="feedback-section">
-          <div class="feedback-header"><span class="dot-green"></span> Lo que hiciste bien</div>
-          <div class="feedback-text">${fb.bueno}</div>
-        </div>
-        <div class="feedback-section">
-          <div class="feedback-header"><span class="dot-gold"></span> Qué mejorar</div>
-          <div class="feedback-text">${fb.mejorar}</div>
-        </div>
-        ${fb.malo ? `<div class="feedback-section">
-          <div class="feedback-header"><span class="dot-red"></span> Errores a corregir</div>
-          <div class="feedback-text">${fb.malo}</div>
-        </div>` : ''}
-        <div class="feedback-section">
-          <div class="feedback-header"><span class="dot-gold"></span> Sugerencias</div>
-          <div class="feedback-text">${fb.sugerencias.split('•').filter(s=>s.trim()).map(s=>`<div style="margin-bottom:6px">• ${s.trim()}</div>`).join('')}</div>
-        </div>
-      </div>`;
-  } catch (e) {
-    area.innerHTML = `<div class="feedback-box"><p style="color:var(--red)">Error al conectar con la IA. Revisa tu conexión e inténtalo de nuevo.</p></div>`;
+  let ejemplosEncontrados = [];
+  let ejemplosFaltantes   = [];
+  for (const [nombre, variantes] of Object.entries(EJEMPLOS_LIBRO)) {
+    const encontrado = variantes.some(v => txt.includes(v.toLowerCase()));
+    if (encontrado) ejemplosEncontrados.push(nombre);
+    else            ejemplosFaltantes.push(nombre);
   }
+
+  // Palabras clave de la pregunta actual presentes
+  const kwPresentes = q.keywords.filter(kw => txt.includes(kw.toLowerCase()));
+  const kwFaltantes = q.keywords.filter(kw => !txt.includes(kw.toLowerCase()));
+
+  // Longitud adecuada
+  const longitudOk = words >= 200 && words <= 420;
+  const longitudCorta = words < 200;
+
+  // Score contenido: ejemplos (4pts) + kw pregunta (3pts) + longitud (2pts) + base (1pt)
+  let scoreContenido = 1;
+  scoreContenido += Math.min(4, Math.round((ejemplosEncontrados.length / 3) * 4));
+  scoreContenido += Math.min(3, Math.round((kwPresentes.length / q.keywords.length) * 3));
+  scoreContenido += longitudOk ? 2 : (longitudCorta ? 0 : 1);
+  scoreContenido = Math.min(10, scoreContenido);
+
+  // ── 2. CONCEPTOS ECONÓMICOS (10 pts) ──────────────────────────────────────
+  let conceptosEncontrados = [];
+  let conceptosFaltantes   = [];
+  for (const [concepto, variantes] of Object.entries(CONCEPTOS_LIBRO)) {
+    const encontrado = variantes.some(v => txt.includes(v.toLowerCase()));
+    if (encontrado) conceptosEncontrados.push(concepto);
+    else            conceptosFaltantes.push(concepto);
+  }
+
+  // Conceptos clave de la pregunta (los primeros de keywords)
+  const conceptosClave = q.vocab.map(v => v.term.toLowerCase());
+  const conceptosClavePresentes = conceptosClave.filter(c =>
+    txt.includes(c) || conceptosEncontrados.some(ce => ce.includes(c.split(" ")[0]))
+  );
+
+  let scoreConceptos = 1;
+  scoreConceptos += Math.min(5, Math.round((conceptosEncontrados.length / 5) * 5));
+  scoreConceptos += Math.min(4, Math.round((conceptosClavePresentes.length / Math.max(1, conceptosClave.length)) * 4));
+  scoreConceptos = Math.min(10, scoreConceptos);
+
+  // ── 3. ESTRUCTURA / CLARIDAD (10 pts) ────────────────────────────────────
+  const tieneIntro     = CONECTORES_ESTRUCTURA.intro.some(c => txt.includes(c));
+  const tieneDesarrollo = CONECTORES_ESTRUCTURA.desarrollo.filter(c => txt.includes(c)).length >= 2;
+  const tieneConclusion = CONECTORES_ESTRUCTURA.conclusion.some(c => txt.includes(c));
+
+  // Párrafos detectados
+  const parrafos = essay.split(/\n\s*\n/).filter(p => p.trim().length > 30);
+  const nParrafos = parrafos.length;
+
+  // Oraciones largas (>50 palabras = posible problema de claridad)
+  const oraciones = essay.split(/[.!?]+/).filter(o => o.trim().length > 10);
+  const oracionesLargas = oraciones.filter(o => o.trim().split(/\s+/).length > 50);
+
+  let scoreClaridad = 2;
+  scoreClaridad += tieneIntro ? 2 : 0;
+  scoreClaridad += tieneDesarrollo ? 2 : 0;
+  scoreClaridad += tieneConclusion ? 2 : 0;
+  scoreClaridad += nParrafos >= 3 ? 1 : 0;
+  scoreClaridad -= oracionesLargas.length >= 3 ? 1 : 0;
+  scoreClaridad = Math.max(1, Math.min(10, scoreClaridad));
+
+  // ── 4. CITAS APA (10 pts) ────────────────────────────────────────────────
+  const citasCorrectas  = (essay.match(APA_REGEX) || []);
+  const mencionHarford  = (essay.match(APA_LOOSE_REGEX) || []);
+  const nCitasCorrectas = citasCorrectas.length;
+  const menciona2008    = txt.includes("2008");
+  const mencionaPagina  = /p\.\s*\d+/i.test(essay);
+
+  let scoreCitas = 1;
+  if (nCitasCorrectas >= 2)       scoreCitas = 10;
+  else if (nCitasCorrectas === 1) scoreCitas = 7;
+  else if (menciona2008 && mencionaPagina) scoreCitas = 5;
+  else if (mencionHarford.length > 0) scoreCitas = 3;
+
+  // ── 5. ORTOGRAFÍA (10 pts) ───────────────────────────────────────────────
+  let erroresOrto = [];
+  for (const [regex, desc, fix] of ORTOGRAFIA_ERRORES) {
+    if (!desc) continue; // entradas marcadas para ignorar
+    const matches = essay.match(regex);
+    if (matches) {
+      // Deduplicar
+      const unique = [...new Set(matches.map(m => m.toLowerCase()))];
+      erroresOrto.push({ desc, fix, ejemplos: unique.slice(0, 2) });
+    }
+  }
+
+  // Puntuación: comas antes de "pero", "sino"
+  const faltaComa = /\w pero\b/g.test(essay) || /\w sino\b/g.test(essay);
+  if (faltaComa) erroresOrto.push({ desc: "Posible falta de coma antes de «pero» o «sino»", fix: "Revisar", ejemplos: [] });
+
+  // Párrafos sin mayúscula inicial
+  const parrafosSinMay = parrafos.filter(p => p.trim().length > 0 && !/^[A-ZÁÉÍÓÚÑÜ]/.test(p.trim()));
+  if (parrafosSinMay.length > 0) erroresOrto.push({ desc: `${parrafosSinMay.length} párrafo(s) no comienzan con mayúscula`, fix: "Iniciar cada párrafo con mayúscula", ejemplos: [] });
+
+  let scoreOrto = 10 - Math.min(9, erroresOrto.length * 2);
+  scoreOrto = Math.max(1, scoreOrto);
+
+  // ── PROMEDIO ─────────────────────────────────────────────────────────────
+  const promedio = ((scoreContenido + scoreConceptos + scoreClaridad + scoreCitas + scoreOrto) / 5).toFixed(1);
+
+  // ── FEEDBACK NARRATIVO ────────────────────────────────────────────────────
+
+  // LO BUENO
+  const buenoParts = [];
+  if (ejemplosEncontrados.length >= 2)
+    buenoParts.push(`Mencionaste ${ejemplosEncontrados.length} ejemplo(s) del libro (${ejemplosEncontrados.slice(0,3).join(", ")}), lo cual ancla bien tu argumento en el texto.`);
+  if (conceptosEncontrados.length >= 3)
+    buenoParts.push(`Usaste correctamente ${conceptosEncontrados.length} concepto(s) económicos clave del capítulo.`);
+  if (tieneIntro && tieneConclusion)
+    buenoParts.push("Tu ensayo tiene estructura clara: introducción y conclusión identificables.");
+  if (nCitasCorrectas >= 1)
+    buenoParts.push(`Incluiste ${nCitasCorrectas} cita(s) en formato APA correcto, lo que refuerza la argumentación.`);
+  if (longitudOk)
+    buenoParts.push(`La extensión (${words} palabras) está dentro del rango recomendado (250–375).`);
+  if (buenoParts.length === 0)
+    buenoParts.push("Tu ensayo muestra una aproximación inicial al tema. Con algunos ajustes puede mejorar significativamente.");
+
+  // QUÉ MEJORAR
+  const mejorarParts = [];
+  if (nCitasCorrectas === 0)
+    mejorarParts.push(`No hay citas en formato APA. Debes incluir al menos una: <em>(Harford, 2008, p. XX)</em>. Usa el Banco de Citas de esta plataforma.`);
+  else if (nCitasCorrectas === 1)
+    mejorarParts.push("Tienes solo una cita APA. Intenta agregar una segunda cita de una página distinta para reforzar diferentes puntos.");
+  if (!tieneConclusion)
+    mejorarParts.push("Falta una conclusión explícita. Termina con un párrafo que comience con «En conclusión…» o «En síntesis…» y que sintetice el argumento central.");
+  if (!tieneIntro)
+    mejorarParts.push("La introducción no está claramente marcada. Comienza presentando el concepto que vas a desarrollar y mencionando al autor y el libro.");
+  if (ejemplosEncontrados.length < 2)
+    mejorarParts.push(`Pocos ejemplos del libro detectados. Para esta pregunta se esperan al menos: ${ejemplosFaltantes.slice(0,3).join(", ")}. Incorpora ejemplos concretos.`);
+  if (longitudCorta)
+    mejorarParts.push(`Tu ensayo tiene ${words} palabras, por debajo del mínimo de ~250. Desarrolla más cada punto con explicaciones y ejemplos.`);
+  if (conceptosFaltantes.length > 4)
+    mejorarParts.push(`Faltan conceptos clave: <em>${conceptosFaltantes.slice(0,3).join(", ")}</em>. Inclúyelos y defínelos brevemente con tus propias palabras.`);
+  if (mejorarParts.length === 0)
+    mejorarParts.push("El ensayo está bien desarrollado. Revisa que cada ejemplo esté conectado explícitamente al concepto que ilustra.");
+
+  // ERRORES CONCEPTUALES
+  const erroresConceptuales = [];
+  // Detectar confusión TrainCorp/PillCorp
+  if (txt.includes("traincorp") && txt.includes("eficiente") && !txt.includes("ineficiente"))
+    erroresConceptuales.push("Cuidado: TrainCorp es el caso <strong>ineficiente</strong>, no el eficiente. La discriminación de TrainCorp no abre mercados nuevos, solo redistribuye asientos existentes.");
+  if (txt.includes("pillcorp") && txt.includes("ineficiente"))
+    erroresConceptuales.push("Cuidado: PillCorp es el caso <strong>eficiente</strong> (win-win), no el ineficiente.");
+  if (txt.includes("comercio justo") && (txt.includes("caro de producir") || txt.includes("más caro")))
+    erroresConceptuales.push("El café de Comercio Justo en realidad costaba <strong>menos de un penique más por taza</strong> producirlo. El recargo de 10 peniques era casi íntegramente margen para Costa.");
+  if ((txt.includes("amazon") || txt.includes("objetivo individual")) && txt.includes("grupo"))
+    erroresConceptuales.push("El objetivo individual (Amazon, vendedor de coches) se aplica a cada cliente por separado, no a grupos. No confundirlo con el objetivo grupal (Disney, AMT).");
+  if (txt.includes("disney") && (txt.includes("solidaridad") || txt.includes("generosidad") || txt.includes("social")))
+    erroresConceptuales.push("El descuento de Disney a los residentes de Florida no es por solidaridad ni por razones sociales. Es porque los vecinos son más sensibles al precio (pueden ir muchas veces si es barato).");
+
+  // SUGERENCIAS FINALES
+  const sugerencias = [];
+  if (!tieneConclusion) sugerencias.push("Añade un párrafo de conclusión que empiece con «En conclusión,» y que resuma el argumento sin repetir ejemplos.");
+  if (nCitasCorrectas < 2) sugerencias.push("Agrega citas APA del banco de citas: busca una para el concepto principal y otra para un ejemplo concreto del libro.");
+  if (kwFaltantes.length > 2) sugerencias.push(`Incorpora estas palabras clave que faltan: <em>${kwFaltantes.slice(0,3).join(", ")}</em>.`);
+  if (oracionesLargas.length >= 2) sugerencias.push("Hay oraciones muy largas (+50 palabras). Divídelas en dos para mejorar la claridad.");
+  if (conceptosEncontrados.length < 3) sugerencias.push("Define al menos 3 conceptos económicos explícitamente (poder de escasez, discriminación de precios, sensibilidad al precio) antes de aplicarlos.");
+  if (sugerencias.length === 0) sugerencias.push("Revisa que el ensayo tenga una tesis clara en la introducción que anticipe el argumento completo.");
+
+  return {
+    scoreContenido, scoreConceptos, scoreClaridad, scoreCitas, scoreOrto,
+    promedio, words,
+    buenoParts, mejorarParts, erroresConceptuales, erroresOrto, sugerencias,
+    ejemplosEncontrados, ejemplosFaltantes, conceptosEncontrados,
+    citasCorrectas, nCitasCorrectas,
+    tieneIntro, tieneDesarrollo, tieneConclusion,
+  };
+}
+
+function sc(n) {
+  return n >= 8 ? 'var(--green)' : n >= 5 ? 'var(--gold)' : 'var(--red)';
+}
+
+function mostrarResultado(r, area) {
+  const estructuraItems = [
+    { ok: r.tieneIntro,      label: "Introducción detectada" },
+    { ok: r.tieneDesarrollo, label: "Conectores de desarrollo (≥2)" },
+    { ok: r.tieneConclusion, label: "Conclusión detectada" },
+    { ok: r.nCitasCorrectas >= 1, label: "Al menos 1 cita APA correcta" },
+    { ok: r.words >= 250 && r.words <= 375, label: `Extensión (${r.words} palabras) en rango` },
+  ];
+
+  area.innerHTML = `
+    <div class="feedback-box">
+      <h3 style="margin-top:0;margin-bottom:16px">Resultado del análisis</h3>
+
+      <!-- PUNTAJES -->
+      <div class="score-grid" style="grid-template-columns:repeat(5,1fr)">
+        <div class="score-card"><span class="score-num" style="color:${sc(r.scoreContenido)}">${r.scoreContenido}/10</span><div class="score-label">Contenido</div></div>
+        <div class="score-card"><span class="score-num" style="color:${sc(r.scoreConceptos)}">${r.scoreConceptos}/10</span><div class="score-label">Conceptos</div></div>
+        <div class="score-card"><span class="score-num" style="color:${sc(r.scoreClaridad)}">${r.scoreClaridad}/10</span><div class="score-label">Claridad</div></div>
+        <div class="score-card"><span class="score-num" style="color:${sc(r.scoreCitas)}">${r.scoreCitas}/10</span><div class="score-label">Citas APA</div></div>
+        <div class="score-card"><span class="score-num" style="color:${sc(r.scoreOrto)}">${r.scoreOrto}/10</span><div class="score-label">Ortografía</div></div>
+      </div>
+      <div style="text-align:center;margin-bottom:22px">
+        <span style="color:var(--cream-dim);font-size:13px">Promedio: </span>
+        <span style="color:${sc(parseFloat(r.promedio))};font-family:'DM Mono',monospace;font-size:20px;font-weight:500">${r.promedio}/10</span>
+      </div>
+
+      <!-- CHECKLIST DE ESTRUCTURA -->
+      <div class="feedback-section">
+        <div class="feedback-header"><span class="dot-gold"></span> Checklist de estructura</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;font-size:13px">
+          ${estructuraItems.map(item => `
+            <div style="display:flex;align-items:center;gap:8px;padding:4px 0">
+              <span style="color:${item.ok ? 'var(--green)' : 'var(--red)'};font-size:15px">${item.ok ? '✓' : '✗'}</span>
+              <span style="color:${item.ok ? 'var(--text)' : 'var(--text-dim)'}">${item.label}</span>
+            </div>`).join('')}
+        </div>
+      </div>
+
+      <!-- LO BUENO -->
+      <div class="feedback-section">
+        <div class="feedback-header"><span class="dot-green"></span> Lo que hiciste bien</div>
+        <div class="feedback-text">
+          ${r.buenoParts.map(p => `<div style="margin-bottom:6px">✦ ${p}</div>`).join('')}
+        </div>
+      </div>
+
+      <!-- QUÉ MEJORAR -->
+      <div class="feedback-section">
+        <div class="feedback-header"><span class="dot-gold"></span> Qué mejorar</div>
+        <div class="feedback-text">
+          ${r.mejorarParts.map(p => `<div style="margin-bottom:8px">→ ${p}</div>`).join('')}
+        </div>
+      </div>
+
+      <!-- ERRORES CONCEPTUALES -->
+      ${r.erroresConceptuales.length > 0 ? `
+      <div class="feedback-section">
+        <div class="feedback-header"><span class="dot-red"></span> Errores conceptuales detectados</div>
+        <div class="feedback-text">
+          ${r.erroresConceptuales.map(e => `<div style="margin-bottom:8px;padding:8px 12px;background:rgba(201,76,76,0.07);border-left:2px solid var(--red);border-radius:0 4px 4px 0">⚠ ${e}</div>`).join('')}
+        </div>
+      </div>` : ''}
+
+      <!-- ORTOGRAFÍA -->
+      <div class="feedback-section">
+        <div class="feedback-header"><span class="dot-red"></span> Ortografía y gramática</div>
+        <div class="feedback-text">
+          ${r.erroresOrto.length === 0
+            ? '<div style="color:var(--green)">✓ Sin errores ortográficos detectados.</div>'
+            : r.erroresOrto.map(e => `
+                <div style="margin-bottom:7px;display:flex;align-items:flex-start;gap:8px">
+                  <span style="color:var(--red);flex-shrink:0">✗</span>
+                  <span><strong style="color:var(--cream)">${e.desc}</strong>${e.fix ? ` → corrección sugerida: <em style="color:var(--gold)">${e.fix}</em>` : ''}${e.ejemplos.length ? ` (encontrado: "${e.ejemplos.join('", "')}")` : ''}</span>
+                </div>`).join('')
+          }
+        </div>
+      </div>
+
+      <!-- EJEMPLOS DETECTADOS -->
+      <div class="feedback-section">
+        <div class="feedback-header"><span class="dot-green"></span> Ejemplos del libro detectados</div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px">
+          ${r.ejemplosEncontrados.length > 0
+            ? r.ejemplosEncontrados.map(e => `<span style="background:rgba(76,172,122,0.12);color:var(--green);border:1px solid rgba(76,172,122,0.3);padding:2px 10px;border-radius:20px;font-size:11px">✓ ${e}</span>`).join('')
+            : '<span style="color:var(--text-dim);font-size:13px">Ninguno detectado.</span>'}
+        </div>
+        ${r.ejemplosFaltantes.slice(0,4).length > 0 ? `
+        <div style="font-size:12px;color:var(--text-dim);margin-top:6px">
+          Podrías añadir: ${r.ejemplosFaltantes.slice(0,4).map(e => `<span style="color:var(--gold-dim)">${e}</span>`).join(', ')}
+        </div>` : ''}
+      </div>
+
+      <!-- SUGERENCIAS FINALES -->
+      <div class="feedback-section" style="margin-bottom:0">
+        <div class="feedback-header"><span class="dot-gold"></span> Sugerencias para mejorar</div>
+        <div class="feedback-text">
+          ${r.sugerencias.map((s,i) => `<div style="margin-bottom:8px;padding:8px 12px;background:rgba(201,168,76,0.06);border-left:2px solid var(--gold-dim);border-radius:0 4px 4px 0">${i+1}. ${s}</div>`).join('')}
+        </div>
+      </div>
+
+    </div>`;
 }
 
 // ======================================================
